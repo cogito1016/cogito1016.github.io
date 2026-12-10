@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "동적 라우팅 기반 웹사이트가 Google 검색 상단에 노출되는 원리 – converter.net 사례 분석"
+description: "정적 페이지가 아닌 converter.net의 동적 URL이 구글 검색 상단에 노출되는 원리를 Googlebot의 URL 발견과 색인 과정을 중심으로 분석했습니다."
 categories: "seo"
 tag: ["seo", "dynamic-rendering", "google-bot", "search"]
 toc: true

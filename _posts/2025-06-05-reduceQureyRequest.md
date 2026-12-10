@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[상품 썸네일 배지 성능 개선기] 1.초당 4,000건의 호출을 200건으로 줄인 이야기"
+description: "상품 썸네일 배지 조회가 초당 4,000건씩 호출되던 문제를 쿼리 튜닝, 인덱스 재설계, 일괄 조회로 초당 200건까지 줄인 성능 개선기입니다."
 categories: "db"
 tag: ["db", "query", "refactoring", "[series]refactor-select-product"]
 toc: true

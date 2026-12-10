@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "백엔드개발자, Claude Code와 Figma MCP로 2.5일만에 실무 프론트 앱 배포하다"
+description: "백엔드 개발자가 Claude Code와 Figma MCP로 백오피스 React 앱을 2.5일 만에 만들어 배포한 과정과 설정 방법, 시행착오를 정리했습니다."
 categories: "ai-tool"
 tag: ["ai", "ai-tool", "claude", "ai-agent", "react", "frontend", "figma", "mcp", "[series]claude-code"]
 toc: true

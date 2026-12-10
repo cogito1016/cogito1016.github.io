@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[Git] - Git 브랜치 전략 실전 고찰: PR이 너무 커졌을 때의 분할 리뷰와 병합 전략"
+description: "너무 커진 PR을 역할별 브랜치로 나눠 리뷰받으면서 겪은 cherry-pick 커밋 해시 중복 문제와, 최종적으로 고른 절충안을 회고합니다."
 categories: "git"
 tag: ["git"]
 toc: true

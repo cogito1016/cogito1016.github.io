@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "디자이너 랭킹시스템이란? - 유연하고 확장성있는 설계에 대하여"
+description: "아임웹 디자이너 랭킹 시스템의 요구사항과, 요구사항 변경에 유연하게 대응하도록 설계를 개선한 과정을 소개합니다."
 categories: "architecture"
 tag: ["architecture", "log", "db"]
 toc: true

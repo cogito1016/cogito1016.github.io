@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "MySQL UPDATE문의 함정, MYSQL 다중 컬럼 업데이트는 순차적으로 진행된다."
+description: "MySQL UPDATE의 SET 절은 왼쪽부터 순차 적용되어 표준 SQL과 다른 결과가 나올 수 있습니다. TypeORM 실무에서 겪은 사례와 해결 방법을 정리했습니다."
 categories: "db"
 tag: ["mysql", "typeorm", "db", "sql", "backend", "query"]
 toc: true

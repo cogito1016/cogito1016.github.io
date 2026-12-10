@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Claude Code 실무 사용기: 4시간 만에 완성한 비즈니스 모듈, 그리고 솔직한 후기"
+description: "대규모 Node.js 백엔드에 새 비즈니스 모듈을 Claude Code로 4시간 만에 구현하며 겪은 장점과 실수, 솔직한 후기를 공유합니다."
 categories: "ai-tool"
 tag: ["ai", "ai-tool", "ai-agent", "claude", "[series]claude-code"]
 toc: true

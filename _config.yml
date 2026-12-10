@@ -106,7 +106,7 @@ analytics:
 # Site Author
 author:
   name: "Jayden"
-  avatar: "/assets/images/avatar.png" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
+  avatar: "https://github.com/cogito1016.png" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
   bio: "Backend Developer"
   location: "Seoul in south korea"
   email: #"gladiate116@gmail.com"

@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "내 맥 사이드 패널을 오픈소스로 공개하고, 첫 오픈소스 PR까지 올려보았다"
+description: "혼자 쓰던 macOS 사이드 패널을 Jaydash라는 오픈소스로 공개하기까지의 준비 과정과, SwiftTerm에 첫 오픈소스 PR을 보낸 경험을 정리했습니다."
 categories: "open-source"
 tag: ["open-source", "macos", "swift", "swiftui", "github", "swiftterm", "jaydash"]
 toc: true

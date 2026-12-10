@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[NodeJS] - class-transformer & Record타입 슬쩍 들여다보기"
+description: "Knex insert에서 발생한 TS2559 타입 에러를 계기로 class-transformer의 plainToInstance/instanceToPlain과 Record<string, any> 타입을 들여다봅니다."
 categories: "library"
 tag: ["library", "grammar", "nodejs", "nestjs", "typescript"]
 toc: true

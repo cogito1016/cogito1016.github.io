@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Claude Code 적용기: AI가 프로젝트 전체를 이해한다는 것"
+description: "Cursor 대신 Claude Code를 도입한 이유와 /init, 컨텍스트 관리 명령어, 멀티파일 이해와 테스트 생성 경험을 Cursor와 비교해 정리했습니다."
 categories: "ai-tool"
 tag: ["ai", "ai-tool", "ai-agent", "claude", "[series]claude-code"]
 toc: true

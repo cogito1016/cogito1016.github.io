@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Order By 구문이 작동을 안해요! - SubQuery안에있는 Order by는 안전한가?"
+description: "서브쿼리 안의 ORDER BY가 무시되는 이유(서브쿼리는 정렬 없는 테이블로 취급되고 옵티마이저가 생략함)와 순서를 보장하는 해결 방법을 정리했습니다."
 categories: "query"
 tag: ["api","query","db"]
 toc: true

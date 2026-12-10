@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "빠르게 만들 것인가, 제대로 배울 것인가 - AI와 함께하는 개발의 딜레마"
+description: "AI 도구로 상품관리 백오피스를 10일 만에 만들었지만 React는 제대로 배웠을까? 생산성과 학습 사이의 딜레마를 회고합니다."
 categories: "ai-tool"
 tag: ["ai", "ai-tool", "claude", "ai-agent", "react", "frontend", "figma", "mcp", "[series]claude-code"]
 toc: true

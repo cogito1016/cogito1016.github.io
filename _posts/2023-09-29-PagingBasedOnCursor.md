@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[커서기반페이징] 1.커서기반페이징이란?"
+description: "데이터 수집용 API에서 반복되는 select count(*)의 원인이 된 오프셋 페이징의 한계를 짚고, 커서 기반 페이징으로 개선한 과정을 정리했습니다."
 categories: "paging"
 tag: ["api","paging","refactoring","[series]cursor-based-paging"]
 toc: true

@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "[상품 썸네일 배지 성능 개선기] 2.쿼리 호출 100회 → 1회, 구조 자체를 바꿨다"
+description: "상품 수만큼 반복되던 배지 쿼리를 IN 조건 기반 일괄 조회 구조로 바꿔 쿼리 호출을 100회에서 1회로 줄인 두 번째 개선기입니다."
 categories: "db"
 tag: ["db", "query", "refactoring", "[series]refactor-select-product"]
 toc: true
