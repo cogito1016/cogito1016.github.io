@@ -1,0 +1,10 @@
+---
+# 다크 모드용 스타일시트 (head/custom.html, footer/custom.html 에서 전환)
+search: false
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/dark";
+@import "minimal-mistakes";
+@import "blog-custom";

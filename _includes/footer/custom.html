@@ -1,3 +1,70 @@
 <!-- start custom footer snippets -->
 
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress__bar"></div></div>
+<button class="back-to-top" type="button" aria-label="맨 위로" title="맨 위로"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+
+<script>
+(function () {
+  var LIGHT_CSS = "{{ '/assets/css/main.css' | relative_url }}";
+  var DARK_CSS = "{{ '/assets/css/main-dark.css' | relative_url }}";
+
+  /* 다크 모드 토글 */
+  function giscusTheme(theme) {
+    var frame = document.querySelector("iframe.giscus-frame");
+    if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, "https://giscus.app");
+  }
+  function applyTheme(theme) {
+    window.__blogTheme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    var link = document.querySelector('link[rel="stylesheet"][href$="/assets/css/main.css"], link[rel="stylesheet"][href$="/assets/css/main-dark.css"]');
+    if (link) link.href = theme === "dark" ? DARK_CSS : LIGHT_CSS;
+    var icon = document.querySelector(".theme__toggle i");
+    if (icon) icon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
+    giscusTheme(theme);
+  }
+  applyTheme(window.__blogTheme || "light");
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".theme__toggle")) return;
+    var next = window.__blogTheme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", next); } catch (err) {}
+    applyTheme(next);
+  });
+  // 댓글(giscus)이 뜨고 나면 현재 테마를 맞춰 줍니다
+  window.addEventListener("message", function onGiscus(e) {
+    if (e.origin !== "https://giscus.app") return;
+    giscusTheme(window.__blogTheme);
+    window.removeEventListener("message", onGiscus);
+  });
+
+  /* 본문 이미지 클릭 확대: 링크로 감싸면 테마의 Magnific Popup이 붙습니다 */
+  document.querySelectorAll(".page__content img").forEach(function (img) {
+    if (img.closest("a")) return;
+    var a = document.createElement("a");
+    a.href = img.currentSrc || img.src;
+    a.className = "image-popup";
+    img.parentNode.insertBefore(a, img);
+    a.appendChild(img);
+  });
+
+  /* 읽기 진행 바, 맨 위로 버튼 */
+  var bar = document.querySelector(".reading-progress__bar");
+  var topBtn = document.querySelector(".back-to-top");
+  var content = document.querySelector(".page__content");
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    topBtn.classList.toggle("is-visible", y > 600);
+    if (content && document.body.classList.contains("layout--single")) {
+      var start = content.getBoundingClientRect().top + y;
+      var end = start + content.offsetHeight - window.innerHeight;
+      var p = end > start ? Math.min(1, Math.max(0, (y - start) / (end - start))) : 0;
+      bar.style.width = (p * 100) + "%";
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+})();
+</script>
+
 <!-- end custom footer snippets -->

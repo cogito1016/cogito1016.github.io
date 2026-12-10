@@ -22,6 +22,11 @@ permalink: /about/
 - **AI/ML**: 생성형 AI, LangChain, Bedrock 등
 - **기타**: 성능 최적화, 시스템 아키텍처 설계
 
+## 🚀 프로젝트 & 오픈소스
+
+- **[Jaydash](https://github.com/cogito1016/Jaydash)**: 화면 옆에 항상 떠 있는 macOS 사이드 패널. 일정, 시스템 상태, Docker, 메모, 터미널을 대시보드처럼 모아 둔 앱으로, 처음 공개한 오픈소스 프로젝트입니다. ([개발기](/open-source/jaydash-first-open-source/))
+- **[SwiftTerm](https://github.com/migueldeicaza/SwiftTerm)**: Swift 터미널 에뮬레이터 라이브러리에 첫 오픈소스 PR을 보냈습니다. ([#889](https://github.com/migueldeicaza/SwiftTerm/pull/889))
+
 ## 📝 블로그 운영 목적
 
 이 블로그는 다음과 같은 목적으로 운영됩니다:

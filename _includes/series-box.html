@@ -1,0 +1,22 @@
+{% comment %}
+  시리즈 글 목록. 글의 태그에 "[series]이름" 이 있으면 같은 태그를 가진 글을 날짜순으로 보여줍니다.
+  시리즈 이름은 _data/series.yml 에서 한글 제목을 붙일 수 있습니다.
+{% endcomment %}
+{%- for t in page.tags -%}
+  {%- assign t_str = t | append: "" -%}
+  {%- if t_str contains "[series]" -%}
+    {%- assign series_key = t_str | remove: "[series]" -%}
+    {%- assign series_posts = site.tags[t_str] | sort: "path" -%}
+    {%- assign series_title = site.data.series[series_key] | default: series_key -%}
+    <nav class="series-box" aria-label="시리즈 목차">
+      <p class="series-box__title"><i class="fas fa-layer-group" aria-hidden="true"></i> 시리즈: <a href="{{ '/series/' | relative_url }}#{{ series_key }}">{{ series_title }}</a> <span class="series-box__count">({{ series_posts.size }}편)</span></p>
+      <ol class="series-box__list">
+        {%- for p in series_posts -%}
+          <li{% if p.url == page.url %} class="is-current"{% endif %}>
+            {%- if p.url == page.url -%}<strong>{{ p.title }}</strong>{%- else -%}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </nav>
+  {%- endif -%}
+{%- endfor -%}

@@ -11,10 +11,11 @@
 # https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/#installing-the-theme
 
 # theme                  : "minimal-mistakes-jekyll"
-# remote_theme           : "mmistakes/minimal-mistakes"
+remote_theme: "mmistakes/minimal-mistakes@4.28.1"
 minimal_mistakes_skin: "mint" # "dark", "default", "air", "aqua", "contrast", "dirt", "neon", "plum", "sunrise"
 
 # Site Settings
+enable_copy_code_button: true
 locale: "ko-KR"
 title: "제이든의 개발 블로그"
 title_separator: "|"
@@ -61,7 +62,7 @@ atom_feed:
   hide: # true, false (default)
   excerpt_only: true
 search: true # true, false (default)
-search_full_content: false # true, false (default)
+search_full_content: true # true, false (default)
 search_provider: lunr # lunr (default), algolia, google
 lunr:
   search_within_pages: # true, false (default)
@@ -87,7 +88,7 @@ facebook:
   username:
   app_id:
   publisher:
-og_image: # Open Graph/Twitter default site image
+og_image: "/assets/images/og-image.png" # Open Graph/Twitter default site image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -105,7 +106,7 @@ analytics:
 # Site Author
 author:
   name: "Jayden"
-  avatar: # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
+  avatar: "/assets/images/avatar.png" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
   bio: "Backend Developer"
   location: "Seoul in south korea"
   email: #"gladiate116@gmail.com"
@@ -122,6 +123,7 @@ author:
 
 # Site Footer
 footer:
+  since: "2023"
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
@@ -198,6 +200,7 @@ timezone: Asia/Seoul
 
 # Plugins (previously gems:)
 plugins:
+  - jekyll-remote-theme
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
@@ -206,6 +209,7 @@ plugins:
 
 # mimic GitHub Pages with --safe
 whitelist:
+  - jekyll-remote-theme
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
@@ -228,17 +232,6 @@ category_archive:
 tag_archive:
   type: liquid
   path: /tags/
-# https://github.com/jekyll/jekyll-archives
-jekyll-archives:
-  enabled:
-    - categories
-    - tags
-  layouts:
-    category: archive-taxonomy
-    tag: archive-taxonomy
-  permalinks:
-    category: /categories/:name/
-    tag: /tags/:name/
 
 # HTML Compression
 # - https://jch.penibelst.de/
@@ -260,6 +253,7 @@ defaults:
       comments: true
       share: true
       related: true
-      show_data: true
+      show_date: true
+      toc_sticky: true
 
 date_format: "%Y-%m-%d"

@@ -1,0 +1,71 @@
+/* 블로그 전용 스타일 (라이트/다크 공통). 변수는 현재 스킨 값을 따릅니다. */
+
+/* 다크 모드 토글 버튼 (마스트헤드) */
+.theme__toggle {
+  margin: 0 0 0 1rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: $masthead-link-color;
+  cursor: pointer;
+  font-size: 1.125rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  &:hover { color: $masthead-link-color-hover; }
+}
+
+/* 시리즈 목차 박스 */
+.series-box {
+  margin: 0 0 2em;
+  padding: 1em 1.25em;
+  border: 1px solid $border-color;
+  border-left: 4px solid $primary-color;
+  border-radius: $border-radius;
+  background-color: mix($background-color, $primary-color, 94%);
+  font-size: $type-size-6;
+
+  &__title { margin: 0 0 0.5em; font-weight: bold; }
+  &__count { color: $muted-text-color; font-weight: normal; }
+  &__list {
+    margin: 0;
+    padding-left: 1.5em;
+    li { margin-bottom: 0.25em; }
+    .is-current strong { color: $primary-color; }
+  }
+}
+
+/* 읽기 진행 바 */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+  &__bar { width: 0; height: 100%; background: $primary-color; transition: width 0.1s linear; }
+}
+
+/* 맨 위로 버튼 */
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 25;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: $primary-color;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+  &.is-visible { opacity: 0.85; visibility: visible; }
+  &:hover { opacity: 1; }
+}
+
+/* 본문 이미지 확대 커서 */
+.page__content a.image-popup { cursor: zoom-in; }
