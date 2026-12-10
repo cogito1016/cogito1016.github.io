@@ -1,11 +1,16 @@
 <!-- start custom head snippets -->
 
+<!-- 본문 서체: Pretendard (필요한 글자만 내려받는 dynamic subset) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
 <!-- favicons -->
 <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
-<meta name="theme-color" content="#11999e">
+<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 
 <!-- 다크 모드: 저장된 선택(없으면 OS 설정)에 따라 화면을 그리기 전에 스타일시트를 바꿉니다 -->
 <script>
@@ -17,7 +22,11 @@
     document.documentElement.setAttribute("data-theme", window.__blogTheme);
     if (dark) {
       var link = document.querySelector('link[rel="stylesheet"][href$="/assets/css/main.css"]');
-      if (link) link.href = "{{ '/assets/css/main-dark.css' | relative_url }}";
+      if (link) {
+        link.href = "{{ '/assets/css/main-dark.css' | relative_url }}";
+        // 스타일이 바뀌면 메뉴 접기(greedy-nav)가 폭을 다시 재도록 알립니다
+        link.addEventListener("load", function () { window.dispatchEvent(new Event("resize")); });
+      }
     }
   })();
 </script>

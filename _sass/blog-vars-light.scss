@@ -1,0 +1,46 @@
+/* 블로그 디자인 토큰: 라이트 */
+$sans-serif: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+$monospace: "JetBrains Mono", D2Coding, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$global-font-family: $sans-serif;
+$header-font-family: $sans-serif;
+$caption-font-family: $sans-serif;
+
+$doc-font-size: 16px;
+$doc-font-size-medium: 16px;
+$doc-font-size-large: 16px;
+$doc-font-size-x-large: 16px;
+
+$background-color: #fcfcfb;
+$text-color: #1d1d1f;
+$muted-text-color: #6e6e73;
+$border-color: #e7e6e3;
+$primary-color: #0d7a74;
+$link-color: #0d7a74;
+$link-color-hover: #095c57;
+$link-color-visited: #0d7a74;
+$masthead-link-color: #1d1d1f;
+$masthead-link-color-hover: #0d7a74;
+$footer-background-color: $background-color;
+$code-background-color: #f4f4f2;
+$code-background-color-dark: #ecebe8;
+$form-background-color: #f4f4f2;
+$surface-color: #f6f6f4;
+$border-radius: 8px;
+
+/* syntax (GitHub light 계열) */
+$base00: #f6f6f4;
+$base01: #ecebe8;
+$base02: #e2e1dd;
+$base03: #8a8f98;
+$base04: #8a8f98;
+$base05: #24292f;
+$base06: #24292f;
+$base07: #1d1d1f;
+$base08: #cf222e;
+$base09: #0550ae;
+$base0a: #8250df;
+$base0b: #0a3069;
+$base0c: #0a7ea4;
+$base0d: #6639ba;
+$base0e: #cf222e;
+$base0f: #953800;

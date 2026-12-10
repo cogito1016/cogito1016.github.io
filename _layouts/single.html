@@ -31,11 +31,15 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
+          {% if page.categories.size > 0 %}{% assign cat = page.categories | first %}
+          <p class="page__eyebrow"><a href="{{ cat | slugify | prepend: '#' | prepend: site.category_archive.path | relative_url }}">{{ cat }}</a></p>
+          {% endif %}
           {% if page.title -%}
           <h1 id="page-title" class="page__title p-name" itemprop="headline">
             <a href="{{ page.url | absolute_url }}" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
           </h1>
           {%- endif %}
+          {% if page.description and page.collection == "posts" %}<p class="page__lead">{{ page.description }}</p>{% endif %}
           {% include page__meta.html locale=locale %}
         </header>
       {% endunless %}
@@ -61,6 +65,8 @@ layout: default
         {% include page__taxonomy.html locale=locale %}
         {% include page__date.html locale=locale %}
       </footer>
+
+      {% if page.collection == "posts" %}{% include author-card.html %}{% endif %}
 
       {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
 

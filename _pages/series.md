@@ -2,7 +2,7 @@
 title: "시리즈"
 permalink: /series/
 layout: single
-author_profile: true
+author_profile: false
 ---
 
 여러 편으로 이어지는 글을 묶어 두었습니다.

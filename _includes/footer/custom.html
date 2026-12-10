@@ -17,7 +17,13 @@
     window.__blogTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
     var link = document.querySelector('link[rel="stylesheet"][href$="/assets/css/main.css"], link[rel="stylesheet"][href$="/assets/css/main-dark.css"]');
-    if (link) link.href = theme === "dark" ? DARK_CSS : LIGHT_CSS;
+    if (link) {
+      var href = theme === "dark" ? DARK_CSS : LIGHT_CSS;
+      if (link.getAttribute("href") !== href) {
+        link.addEventListener("load", function () { window.dispatchEvent(new Event("resize")); }, { once: true });
+        link.href = href;
+      }
+    }
     var icon = document.querySelector(".theme__toggle i");
     if (icon) icon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
     giscusTheme(theme);
@@ -35,6 +41,11 @@
     giscusTheme(window.__blogTheme);
     window.removeEventListener("message", onGiscus);
   });
+
+  // 웹폰트가 늦게 적용되면 메뉴 폭 계산을 다시 합니다
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { window.dispatchEvent(new Event("resize")); });
+  }
 
   /* 본문 이미지 클릭 확대: 링크로 감싸면 테마의 Magnific Popup이 붙습니다 */
   document.querySelectorAll(".page__content img").forEach(function (img) {

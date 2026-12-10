@@ -12,7 +12,7 @@
 
 # theme                  : "minimal-mistakes-jekyll"
 remote_theme: "mmistakes/minimal-mistakes@4.28.1"
-minimal_mistakes_skin: "mint" # "dark", "default", "air", "aqua", "contrast", "dirt", "neon", "plum", "sunrise"
+minimal_mistakes_skin: "default" # 색은 _sass/blog-vars-*.scss 에서 관리합니다
 
 # Site Settings
 enable_copy_code_button: true
@@ -28,7 +28,7 @@ repository: "cogito1016/cogito1016.github.io" # GitHub username/repo-name e.g. "
 teaser: # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo: # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
 masthead_title: # overrides the website title displayed in the masthead, use " " for no title
-breadcrumbs: true # true, false (default)
+breadcrumbs: false # true, false (default)
 words_per_minute: 200
 comments:
   provider: "giscus" # false (default), "disqus", "discourse", "facebook", "staticman", "staticman_v2", "utterances", "giscus", "custom"
@@ -194,8 +194,6 @@ sass:
 
 # Outputting
 permalink: /:categories/:title/
-paginate: 5 # amount of posts to show
-paginate_path: /page:num/
 timezone: Asia/Seoul
 
 # Plugins (previously gems:)
@@ -248,7 +246,7 @@ defaults:
       type: posts
     values:
       layout: single
-      author_profile: true
+      author_profile: false
       read_time: true
       comments: true
       share: true
