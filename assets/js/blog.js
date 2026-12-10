@@ -8,6 +8,8 @@
   "use strict";
 
   var CFG = window.BLOG || {};
+  var EN = CFG.lang === "en";
+  function tr(ko, en) { return EN ? en : ko; }
   var doc = document;
   var root = doc.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,6 +27,15 @@
     return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   }
   function relayout() { window.dispatchEvent(new Event("resize")); }
+
+  /* ------------------------------------------------------------------
+     언어 전환: 이 페이지의 다른 언어판(hreflang)이 있으면 그리로, 없으면 그 언어 홈으로
+     ------------------------------------------------------------------ */
+  function langTarget() {
+    var alt = $('link[rel="alternate"][hreflang="' + (EN ? "ko" : "en") + '"]');
+    return alt ? alt.getAttribute("href") : (EN ? "/" : "/en/");
+  }
+  $all("[data-lang-toggle]").forEach(function (a) { a.href = langTarget(); });
 
   /* ------------------------------------------------------------------
      다크 모드
@@ -117,7 +128,7 @@
     if (leftPill && totalMin > 1) {
       var left = Math.ceil(totalMin * (1 - p));
       var show = p > 0.04 && p < 0.97;
-      leftPill.textContent = left <= 1 ? "곧 끝나요" : "약 " + left + "분 남음";
+      leftPill.textContent = left <= 1 ? tr("곧 끝나요", "almost done") : tr("약 " + left + "분 남음", left + " min left");
       leftPill.classList.toggle("is-visible", show);
     }
   }
@@ -151,19 +162,20 @@
   function copyLink() {
     var url = location.href.split("#")[0];
     if (navigator.clipboard) navigator.clipboard.writeText(url);
-    toast("링크를 복사했어요");
+    toast(tr("링크를 복사했어요", "Link copied"));
   }
 
   var ACTIONS = [
-    { title: "다크 모드 전환", hint: "t", icon: "fa-circle-half-stroke", run: toggleTheme, keys: "theme dark light 다크 라이트 테마" },
-    { title: "홈으로", hint: "g h", icon: "fa-house", url: CFG.home, keys: "home 홈" },
-    { title: "소개 (About)", icon: "fa-user", url: CFG.about, keys: "about 소개 me" },
-    { title: "시리즈 모아 보기", icon: "fa-layer-group", url: CFG.series, keys: "series 시리즈" },
-    { title: "연도별 글", icon: "fa-calendar", url: CFG.archive, keys: "archive year 연도 아카이브" },
-    { title: "현재 페이지 링크 복사", icon: "fa-link", run: copyLink, keys: "copy link url 복사 링크 공유" },
-    { title: "GitHub 열기", icon: "fa-brands fa-github", url: CFG.github, external: true, keys: "github 깃허브" },
-    { title: "RSS 구독", icon: "fa-rss", url: CFG.rss, keys: "rss feed 구독" }
-  ];
+    { title: tr("다크 모드 전환", "Toggle dark mode"), hint: "t", icon: "fa-circle-half-stroke", run: toggleTheme, keys: "theme dark light 다크 라이트 테마" },
+    { title: tr("홈으로", "Go home"), hint: "g h", icon: "fa-house", url: CFG.home, keys: "home 홈" },
+    { title: tr("소개 (About)", "About"), icon: "fa-user", url: CFG.about, keys: "about 소개 me" },
+    { title: tr("시리즈 모아 보기", "Series"), icon: "fa-layer-group", url: CFG.series, keys: "series 시리즈" },
+    { title: tr("연도별 글", "Archive"), icon: "fa-calendar", url: CFG.archive, keys: "archive year 연도 아카이브" },
+    { title: tr("현재 페이지 링크 복사", "Copy link to this page"), icon: "fa-link", run: copyLink, keys: "copy link url 복사 링크 공유" },
+    { title: tr("GitHub 열기", "Open GitHub"), icon: "fa-brands fa-github", url: CFG.github, external: true, keys: "github 깃허브" },
+    { title: tr("RSS 구독", "Subscribe via RSS"), icon: "fa-rss", url: CFG.rss, keys: "rss feed 구독" },
+    { title: tr("Read in English", "한국어로 보기"), icon: "fa-language", url: langTarget(), keys: "english korean language 영어 한국어 언어 en ko" }
+  ].filter(function (a) { return a.run || a.url; });
 
   function highlight(text, terms) {
     var out = esc(text);
@@ -220,7 +232,7 @@
       pItems = [];
       var html = "";
       if (found.length) {
-        html += '<li class="palette__group">' + (q ? "글 " + found.length + "개" : "최근 글") + "</li>";
+        html += '<li class="palette__group">' + (q ? tr("글 " + found.length + "개", found.length + " posts") : tr("최근 글", "Recent posts")) + "</li>";
         found.forEach(function (r) {
           pItems.push({ url: r.post.url });
           html += '<li class="palette__item" role="option" data-i="' + (pItems.length - 1) + '">' +
@@ -231,7 +243,7 @@
         });
       }
       if (actions.length) {
-        html += '<li class="palette__group">명령</li>';
+        html += '<li class="palette__group">' + tr("명령", "Commands") + "</li>";
         actions.forEach(function (a) {
           pItems.push(a);
           html += '<li class="palette__item" role="option" data-i="' + (pItems.length - 1) + '">' +
@@ -240,7 +252,7 @@
             (a.hint ? '<span class="palette__meta"><kbd>' + esc(a.hint) + "</kbd></span>" : "") + "</li>";
         });
       }
-      if (!pItems.length) html = '<li class="palette__empty">"' + esc(q) + '"에 맞는 글이 없어요.</li>';
+      if (!pItems.length) html = '<li class="palette__empty">"' + esc(q) + tr('"에 맞는 글이 없어요.', '" matched no posts.') + "</li>";
       pList.innerHTML = html;
       pIndex = 0;
       markActive();
@@ -477,25 +489,25 @@
       list.forEach(function (p, i) {
         line('<span class="n">' + (i + 1) + '</span> <span class="d">' + esc(p.date) + '</span> <a href="' + esc(p.url) + '">' + esc(p.title) + "</a>");
       });
-      if (list.length) line('<span class="m">open &lt;번호&gt; 로 글을 열 수 있어요.</span>');
+      if (list.length) line('<span class="m">' + tr("open &lt;번호&gt; 로 글을 열 수 있어요.", "Type open &lt;number&gt; to read one.") + "</span>");
     }
 
     var COMMANDS = {
       help: function () {
         [
-          ["whoami", "나는 누구?"],
-          ["ls [카테고리]", "글 목록 (예: ls db)"],
-          ["open <번호|검색어>", "글 열기"],
-          ["search <검색어>", "검색 창 열기"],
-          ["cat about", "소개 페이지"],
-          ["theme", "다크 모드 전환"],
-          ["github · rss", "바로가기"],
-          ["clear", "화면 지우기"]
+          ["whoami", tr("나는 누구?", "who am I?")],
+          [tr("ls [카테고리]", "ls [category]"), tr("글 목록 (예: ls db)", "list posts (e.g. ls db)")],
+          [tr("open <번호|검색어>", "open <n|query>"), tr("글 열기", "open a post")],
+          [tr("search <검색어>", "search <query>"), tr("검색 창 열기", "open search")],
+          ["cat about", tr("소개 페이지", "about page")],
+          ["theme", tr("다크 모드 전환", "toggle dark mode")],
+          ["github · rss", tr("바로가기", "shortcuts")],
+          ["clear", tr("화면 지우기", "clear screen")]
         ].forEach(function (r) { line('<span class="k">' + esc(r[0]) + '</span><span class="m">' + esc(r[1]) + "</span>", "is-help"); });
       },
       whoami: function () {
-        line("제이든 (김재형) · Backend Developer");
-        line('<span class="m">NestJS, Go, Python, AWS · 성능 개선과 설계, AI 도구, 오픈소스</span>');
+        line(tr("제이든 (김재형) · Backend Developer", "Jayden (Jaehyeong Kim) · Backend Developer"));
+        line('<span class="m">' + tr("NestJS, Go, Python, AWS · 성능 개선과 설계, AI 도구, 오픈소스", "NestJS, Go, Python, AWS · performance, system design, AI tools, open source") + "</span>");
       },
       ls: function (args) {
         return loadPosts().then(function (posts) {
@@ -504,8 +516,8 @@
           if (!list.length) {
             var cats = {};
             posts.forEach(function (p) { if (p.category) cats[p.category] = (cats[p.category] || 0) + 1; });
-            line("ls: " + esc(cat) + ": 그런 카테고리가 없어요.", "is-err");
-            line('<span class="m">카테고리: ' + Object.keys(cats).map(function (c) { return esc(c) + "(" + cats[c] + ")"; }).join(" ") + "</span>");
+            line("ls: " + esc(cat) + tr(": 그런 카테고리가 없어요.", ": no such category"), "is-err");
+            line('<span class="m">' + tr("카테고리: ", "categories: ") + Object.keys(cats).map(function (c) { return esc(c) + "(" + cats[c] + ")"; }).join(" ") + "</span>");
             return;
           }
           postLines(list);
@@ -513,43 +525,45 @@
       },
       open: function (args) {
         var q = args.join(" ");
-        if (!q) { line("open: 번호나 검색어를 알려주세요. 예) open 1", "is-err"); return; }
+        if (!q) { line(tr("open: 번호나 검색어를 알려주세요. 예) open 1", "open: give a number or a query, e.g. open 1"), "is-err"); return; }
         var n = parseInt(q, 10);
-        if (!isNaN(n) && lastList[n - 1]) { line('<span class="m">열고 있어요…</span>'); location.href = lastList[n - 1].url; return; }
+        if (!isNaN(n) && lastList[n - 1]) { line('<span class="m">' + tr("열고 있어요…", "opening…") + "</span>"); location.href = lastList[n - 1].url; return; }
         return loadPosts().then(function (posts) {
           var hit = search(posts, q)[0];
-          if (!hit) { line("open: '" + esc(q) + "'에 맞는 글이 없어요.", "is-err"); return; }
-          line('<span class="m">열고 있어요… ' + esc(hit.post.title) + "</span>");
+          if (!hit) { line("open: '" + esc(q) + tr("'에 맞는 글이 없어요.", "' matched no posts."), "is-err"); return; }
+          line('<span class="m">' + tr("열고 있어요… ", "opening… ") + esc(hit.post.title) + "</span>");
           location.href = hit.post.url;
         });
       },
       search: function (args) { openPalette(args.join(" ")); },
       cat: function (args) {
         if ((args[0] || "").replace(/\.md$/, "") === "about") { location.href = CFG.about; return; }
-        line("cat: " + esc(args[0] || "") + ": 파일이 없어요. cat about 을 해 보세요.", "is-err");
+        line("cat: " + esc(args[0] || "") + tr(": 파일이 없어요. cat about 을 해 보세요.", ": no such file. Try cat about."), "is-err");
       },
       cd: function (args) {
         var to = (args[0] || "~").replace(/\/$/, "");
-        var map = { "~": CFG.home, about: CFG.about, series: CFG.series, archive: CFG.archive };
+        var map = { "~": CFG.home, about: CFG.about, contact: CFG.contact };
+        if (CFG.series) map.series = CFG.series;
+        if (CFG.archive) map.archive = CFG.archive;
         if (map[to]) { location.href = map[to]; return; }
-        line("cd: " + esc(to) + ": 그런 디렉터리가 없어요.", "is-err");
+        line("cd: " + esc(to) + tr(": 그런 디렉터리가 없어요.", ": no such directory"), "is-err");
       },
       theme: function (args) {
         var want = args[0];
         if (want === "dark" || want === "light") { if (window.__blogTheme !== want) toggleTheme(); }
         else toggleTheme();
-        line('<span class="m">테마: ' + (window.__blogTheme === "dark" ? "dark" : "light") + "</span>");
+        line('<span class="m">' + tr("테마: ", "theme: ") + (window.__blogTheme === "dark" ? "dark" : "light") + "</span>");
       },
       github: function () { window.open(CFG.github, "_blank", "noopener"); },
       rss: function () { location.href = CFG.rss; },
-      date: function () { line(new Date().toLocaleString("ko-KR")); },
+      date: function () { line(new Date().toLocaleString(EN ? "en-US" : "ko-KR")); },
       echo: function (args) { line(esc(args.join(" "))); },
       pwd: function () { line("/home/jayden/blog"); },
       clear: function () { screen.innerHTML = ""; },
       sudo: function () { line("jayden is not in the sudoers file. This incident will be reported.", "is-err"); },
-      rm: function () { line("rm: 블로그는 소중해요. 지우지 말아 주세요 🙏", "is-err"); },
-      exit: function () { line('<span class="m">어디 가세요? 글 하나만 더 보고 가요.</span>'); },
-      jaydash: function () { line('<span class="m">화면 옆 사이드 패널 앱 →</span> <a href="https://github.com/cogito1016/Jaydash" target="_blank" rel="noopener">github.com/cogito1016/Jaydash</a>'); }
+      rm: function () { line(tr("rm: 블로그는 소중해요. 지우지 말아 주세요 🙏", "rm: please don't delete my blog 🙏"), "is-err"); },
+      exit: function () { line('<span class="m">' + tr("어디 가세요? 글 하나만 더 보고 가요.", "Leaving already? Read one more post.") + "</span>"); },
+      jaydash: function () { line('<span class="m">' + tr("화면 옆 사이드 패널 앱 →", "a side panel app for macOS →") + '</span> <a href="https://github.com/cogito1016/Jaydash" target="_blank" rel="noopener">github.com/cogito1016/Jaydash</a>'); }
     };
     COMMANDS.posts = COMMANDS.ls;
     COMMANDS.man = COMMANDS.help;
@@ -561,7 +575,7 @@
       history.push(cmdline); hIndex = history.length;
       var parts = cmdline.split(/\s+/), name = parts[0].toLowerCase(), args = parts.slice(1);
       var fn = COMMANDS[name];
-      if (!fn) { line(esc(name) + ": 명령을 찾을 수 없어요. help 를 입력해 보세요.", "is-err"); return; }
+      if (!fn) { line(esc(name) + tr(": 명령을 찾을 수 없어요. help 를 입력해 보세요.", ": command not found. Try help."), "is-err"); return; }
       return fn(args);
     }
 

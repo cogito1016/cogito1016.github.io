@@ -6,10 +6,17 @@
   {%- assign t_str = t | append: "" -%}
   {%- if t_str contains "[series]" -%}
     {%- assign series_key = t_str | remove: "[series]" -%}
-    {%- assign series_posts = site.tags[t_str] | sort: "path" -%}
-    {%- assign series_title = site.data.series[series_key] | default: series_key -%}
-    <nav class="series-box" aria-label="시리즈 목차">
-      <p class="series-box__title"><i class="fas fa-layer-group" aria-hidden="true"></i> 시리즈: <a href="{{ '/series/' | relative_url }}#{{ series_key }}">{{ series_title }}</a> <span class="series-box__count">({{ series_posts.size }}편)</span></p>
+    {%- if page.lang == "en" -%}
+      {%- assign series_posts = site.en_posts | where_exp: "p", "p.tags contains t_str" | sort: "path" -%}
+      {%- assign series_title = site.data.series.en[series_key] | default: series_key -%}
+      {%- assign T = site.data.i18n.en -%}
+    {%- else -%}
+      {%- assign series_posts = site.tags[t_str] | sort: "path" -%}
+      {%- assign series_title = site.data.series[series_key] | default: series_key -%}
+      {%- assign T = site.data.i18n.ko -%}
+    {%- endif -%}
+    <nav class="series-box" aria-label="{{ T.series_toc }}">
+      <p class="series-box__title"><i class="fas fa-layer-group" aria-hidden="true"></i> {{ T.series }}: {% if page.lang == "en" %}{{ series_title }}{% else %}<a href="{{ '/series/' | relative_url }}#{{ series_key }}">{{ series_title }}</a>{% endif %} <span class="series-box__count">({{ series_posts.size }}{{ T.count_unit }})</span></p>
       <ol class="series-box__list">
         {%- for p in series_posts -%}
           <li{% if p.url == page.url %} class="is-current"{% endif %}>

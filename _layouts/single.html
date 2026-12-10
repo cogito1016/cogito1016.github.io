@@ -2,6 +2,10 @@
 layout: default
 ---
 {%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+{%- assign L = page.lang | default: 'ko' -%}{%- assign T = site.data.i18n[L] -%}
+{%- assign is_post = false -%}{%- if page.collection == "posts" or page.collection == "en_posts" -%}{%- assign is_post = true -%}{%- endif -%}
+{%- comment -%} 같은 글의 다른 언어판: 영어판은 ko_url 을 갖고, 한국어판은 그 ko_url 로 영어판을 찾습니다 {%- endcomment -%}
+{%- if L == 'en' -%}{%- assign other_url = page.ko_url -%}{%- else -%}{%- assign twin = site.en_posts | concat: site.pages | where: "ko_url", page.url | first -%}{%- assign other_url = twin.url -%}{%- endif -%}
 
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html locale=locale %}
@@ -31,15 +35,18 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
-          {% if page.categories.size > 0 %}{% assign cat = page.categories | first %}
-          <p class="page__eyebrow"><a href="{{ cat | slugify | prepend: '#' | prepend: site.category_archive.path | relative_url }}">{{ cat }}</a></p>
+          {% if page.categories.size > 0 or other_url %}{% assign cat = page.categories | first %}
+          <p class="page__eyebrow">
+            {%- if cat and L == 'en' -%}<span>{{ cat }}</span>{%- elsif cat -%}<a href="{{ cat | slugify | prepend: '#' | prepend: site.category_archive.path | relative_url }}">{{ cat }}</a>{%- endif -%}
+            {%- if other_url -%}<a class="page__lang" href="{{ other_url | relative_url }}" hreflang="{% if L == 'en' %}ko{% else %}en{% endif %}" lang="{% if L == 'en' %}ko{% else %}en{% endif %}">{{ T.read_other }}</a>{%- endif -%}
+          </p>
           {% endif %}
           {% if page.title -%}
-          <h1 id="page-title" class="page__title p-name" itemprop="headline"{% if page.collection == "posts" %} style="view-transition-name: p-{{ page.url | slugify }}"{% endif %}>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline"{% if is_post %} style="view-transition-name: p-{{ page.url | slugify }}"{% endif %}>
             <a href="{{ page.url | absolute_url }}" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
           </h1>
           {%- endif %}
-          {% if page.description and page.collection == "posts" %}<p class="page__lead">{{ page.description }}</p>{% endif %}
+          {% if page.description and is_post %}<p class="page__lead">{{ page.description }}</p>{% endif %}
           {% include page__meta.html locale=locale %}
         </header>
       {% endunless %}
@@ -62,11 +69,11 @@ layout: default
         {% if site.data.ui-text[locale].meta_label %}
           <h4 class="page__meta-title">{{ site.data.ui-text[locale].meta_label }}</h4>
         {% endif %}
-        {% include page__taxonomy.html locale=locale %}
+        {% unless L == 'en' %}{% include page__taxonomy.html locale=locale %}{% endunless %}
         {% include page__date.html locale=locale %}
       </footer>
 
-      {% if page.collection == "posts" %}{% include author-card.html %}{% endif %}
+      {% if is_post %}{% include author-card.html %}{% endif %}
 
       {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
 
@@ -86,7 +93,10 @@ layout: default
   </article>
 
   {% comment %}<!-- only show related on a post page when `related: true` -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
+  {% if L == 'en' and page.related %}
+    {% assign en_recent = site.en_posts | sort: "date" | reverse %}
+    {% include page__related.html locale=locale posts=en_recent %}
+  {% elsif page.id and page.related and site.related_posts.size > 0 %}
     {% include page__related.html locale=locale posts=site.related_posts %}
   {% comment %}<!-- otherwise show recent posts if no related when `related: true` -->{% endcomment %}
   {% elsif page.id and page.related %}

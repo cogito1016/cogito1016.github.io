@@ -12,3 +12,11 @@ main:
     url: /about/
   - title: "Contact"
     url: /contact/
+# English pages
+main_en:
+  - title: "Posts"
+    url: /en/
+  - title: "About"
+    url: /en/about/
+  - title: "Contact"
+    url: /en/contact/

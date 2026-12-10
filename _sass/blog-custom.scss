@@ -567,8 +567,11 @@ figure.highlight {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
 
-  a { color: $primary-color; text-decoration: none; }
+  a, span { color: $primary-color; text-decoration: none; }
 }
 
 /* 글 아래 작성자 */
@@ -953,3 +956,114 @@ figure.highlight {
   .layout--single .page .page__inner-wrap { margin-top: 2rem; }
   .page__content { font-size: 1rem; line-height: 1.8; }
 }
+
+/* 소개 / 연락 페이지
+   ========================================================================== */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0.5rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  background: $surface-color;
+
+  p { margin: 0; }
+}
+
+.page__content .profile__avatar {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+
+  span { margin-inline-start: 0.4rem; color: $muted-text-color; font-size: 0.875rem; font-weight: 500; }
+}
+
+.profile__role {
+  margin-top: 0.15rem !important;
+  color: $muted-text-color;
+  font-family: $monospace;
+  font-size: 0.8125rem;
+}
+
+.page__content .profile__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.6rem !important;
+  font-size: 0.875rem;
+
+  a { color: $text-color; text-decoration: none; }
+  a:hover { color: $primary-color; }
+  i { color: $muted-text-color; margin-inline-end: 0.2rem; }
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 2.5rem;
+
+  @include breakpoint(max-width $medium) { grid-template-columns: 1fr; }
+}
+
+.page__content a.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  color: $text-color;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+
+  &:hover { border-color: $primary-color; transform: translateY(-2px); }
+
+  i { margin-bottom: 0.5rem; color: $primary-color; font-size: 1.15rem; }
+}
+
+.page__content a.contact-card--primary { background: rgba($primary-color, 0.06); border-color: rgba($primary-color, 0.35); }
+
+.contact-card__label { color: $muted-text-color; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.contact-card__value { font-weight: 600; font-size: 0.9375rem; word-break: break-all; }
+.contact-card__note { margin-top: 0.25rem; color: $muted-text-color; font-size: 0.8125rem; line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page__content a.contact-card:hover { transform: none; }
+}
+
+.page__content .profile__links a,
+.page__content a.contact-card { text-decoration: none !important; }
+.page__content a.contact-card { color: $text-color !important; }
+.page__content .profile__links a { color: $text-color !important; }
+.page__content .profile__links a:hover { color: $primary-color !important; }
+
+.page__content .stack-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  dt { color: $muted-text-color; font-family: $monospace; font-size: 0.8125rem; padding-top: 0.2em; }
+  dd { margin: 0; }
+}
+
+.page__content .stack-list dt,
+.page__content .stack-list dd { margin: 0; line-height: 1.6; }
+.page__content .stack-list dt { padding-top: 0.15em; font-weight: 500; }
+.page__content .stack-list dt { font-family: $sans-serif; font-size: 0.8125rem; letter-spacing: 0.02em; }
+.page__content .stack-list dd { font-size: 0.9375rem; }

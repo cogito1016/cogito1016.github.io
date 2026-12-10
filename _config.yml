@@ -239,7 +239,27 @@ compress_html:
     envs: development
 
 # Defaults
+collections:
+  en_posts:
+    output: true
+
 defaults:
+  # English translations of posts (_en_posts). permalink is set per post.
+  - scope:
+      path: ""
+      type: en_posts
+    values:
+      layout: single
+      lang: en
+      locale: en-US
+      author_profile: false
+      read_time: true
+      comments: true
+      share: true
+      related: true
+      show_date: true
+      toc: true
+      toc_sticky: true
   # _posts
   - scope:
       path: ""

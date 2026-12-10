@@ -49,10 +49,40 @@ kbd {
    ========================================================================== */
 
 .greedy-nav .site-title {
-  margin-inline-end: 7rem;
+  margin-inline-end: 9.5rem;
   white-space: nowrap;
 
-  @include breakpoint(max-width $medium) { margin-inline-end: 6.5rem; }
+  @include breakpoint(max-width $medium) { margin-inline-end: 4rem; }
+}
+
+/* 언어 전환 (KO / EN) */
+.lang__toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.5rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  color: $muted-text-color;
+  font-family: $monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s, background-color 0.15s;
+
+  &:hover { color: $text-color; background: $surface-color; }
+}
+
+/* 글 제목 위: 다른 언어판 링크 */
+.page__eyebrow .page__lang {
+  margin-inline-start: auto;
+  color: $muted-text-color;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  &::before { content: "↔ "; }
+  &:hover { color: $primary-color; }
 }
 
 .palette__toggle {

@@ -2,3 +2,7 @@
 cursor-based-paging: "커서 기반 페이징"
 refactor-select-product: "상품 썸네일 배지 성능 개선기"
 claude-code: "Claude Code 실무 활용"
+en:
+  cursor-based-paging: "Cursor-Based Paging"
+  refactor-select-product: "Speeding Up Product Thumbnail Badges"
+  claude-code: "Claude Code in Practice"

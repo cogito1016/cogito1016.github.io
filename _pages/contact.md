@@ -2,53 +2,40 @@
 layout: single
 title: "Contact"
 permalink: /contact/
+description: "제이든(김재형)에게 연락하는 방법. 이메일, GitHub, LinkedIn, 글 댓글."
+author_profile: false
 ---
 
-# 📬 연락처
+글에 대한 질문, 틀린 부분 제보, 협업 제안, 그냥 반가운 인사까지 모두 환영합니다. 아래에서 편한 방법을 골라 주세요.
 
-언제든지 편하게 연락주세요! 다음과 같은 내용들을 환영합니다:
+<div class="contact-grid">
+  <a class="contact-card contact-card--primary" href="mailto:gladiate116@gmail.com">
+    <i class="fas fa-envelope" aria-hidden="true"></i>
+    <span class="contact-card__label">이메일</span>
+    <span class="contact-card__value">gladiate116@gmail.com</span>
+    <span class="contact-card__note">가장 확실해요. 보통 1~2일 안에 답장드려요.</span>
+  </a>
+  <a class="contact-card" href="https://www.linkedin.com/in/jaehyeong-kim-09a6a51b5/" target="_blank" rel="noopener">
+    <i class="fab fa-linkedin" aria-hidden="true"></i>
+    <span class="contact-card__label">LinkedIn</span>
+    <span class="contact-card__value">Jaehyeong Kim</span>
+    <span class="contact-card__note">커리어, 채용, 네트워킹 이야기</span>
+  </a>
+  <a class="contact-card" href="https://github.com/cogito1016" target="_blank" rel="noopener">
+    <i class="fab fa-github" aria-hidden="true"></i>
+    <span class="contact-card__label">GitHub</span>
+    <span class="contact-card__value">@cogito1016</span>
+    <span class="contact-card__note">코드, 오픈소스, 이슈 제보</span>
+  </a>
+</div>
 
-## 🤝 연락 주제
+## 이런 연락이 반가워요
 
-- **기술 토론**: 블로그 포스트 관련 질문이나 의견
-- **프로젝트 협업**: 오픈소스나 사이드 프로젝트 제안
-- **지식 공유**: 서로의 경험과 인사이트 교환
-- **버그 제보**: 블로그 내 오타나 기술적 오류 신고
-- **일반 문의**: 기타 모든 연락 사항
+- **글에 대한 질문이나 반론:** 제가 틀렸을 수도 있어요. 다른 경험이 있다면 꼭 듣고 싶습니다.
+- **오타나 잘못된 내용:** 글 아래 댓글이나 [블로그 저장소 이슈](https://github.com/cogito1016/cogito1016.github.io/issues)로 알려 주시면 바로 고칠게요.
+- **협업 제안:** 오픈소스, 사이드 프로젝트, 글 기고 모두 좋아요. 무엇을 하려는지 간단히 적어 보내 주세요.
+- **기술 질문:** 아는 만큼 답하고, 모르는 건 모른다고 솔직히 말씀드릴게요.
 
-## 📞 연락 방법
+## 글에 바로 남기기
 
-### 📧 이메일 (추천)
-
-**[gladiate116@gmail.com](mailto:gladiate116@gmail.com)**
-
-- 가장 빠르고 확실한 연락 방법입니다
-- 보통 1-2일 내에 답변드립니다
-- 긴 내용의 기술 토론에 적합합니다
-
-### 💼 LinkedIn
-
-**[https://www.linkedin.com/in/jaehyeong-kim-09a6a51b5/](https://www.linkedin.com/in/jaehyeong-kim-09a6a51b5/)**
-
-- 커리어 관련 문의
-- 네트워킹 및 전문적인 소통
-- 채용 관련 연락
-
-## ⏰ 응답 시간
-
-- **평일**: 1-2일 내 응답
-- **주말/휴일**: 2-3일 내 응답
-- **긴급한 경우**: 이메일 제목에 `[긴급]` 표시
-
-## 🎯 자주 묻는 질문
-
-**Q: 블로그 포스트에 오타가 있어요**  
-A: GitHub Issues나 이메일로 알려주시면 바로 수정하겠습니다!
-
-**Q: 기술 질문이 있는데 답변해주실 수 있나요?**  
-A: 제가 아는 범위 내에서 최대한 도움드리겠습니다. 모르는 부분은 솔직히 말씀드릴게요.
-
-**Q: 협업 프로젝트 제안을 하고 싶어요**  
-A: 흥미로운 프로젝트라면 언제든 환영입니다. 자세한 내용을 이메일로 보내주세요.
-
----
+글마다 아래쪽에 GitHub 계정으로 쓰는 댓글 창이 있어요. 다른 독자에게도 도움이 될 이야기라면 댓글로 남겨 주셔도 좋습니다.

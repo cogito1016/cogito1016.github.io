@@ -1,4 +1,7 @@
 {% assign locale = include.locale | default: site.locale %}
+{%- comment -%} include_cached 라서 page 값은 쓰지 않고 locale 로만 언어를 고릅니다 {%- endcomment -%}
+{%- if locale contains "en" -%}{%- assign L = "en" -%}{%- assign nav = site.data.navigation.main_en -%}{%- else -%}{%- assign L = "ko" -%}{%- assign nav = site.data.navigation.main -%}{%- endif -%}
+{%- assign T = site.data.i18n[L] -%}
 {% capture logo_path %}{{ site.logo }}{% endcapture %}
 
 <div class="masthead">
@@ -6,14 +9,14 @@
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
         {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
+          <a class="site-logo" href="{{ T.home | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
         {% endunless %}
-        <a class="site-title" href="{{ '/' | relative_url }}">
-          {{ site.masthead_title | default: site.title | escape_once | strip }}
+        <a class="site-title" href="{{ T.home | relative_url }}">
+          {{ T.site_title | escape_once | strip }}
           {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
         </a>
         <ul class="visible-links">
-          {%- for link in site.data.navigation.main -%}
+          {%- for link in nav -%}
             <li class="masthead__menu-item">
               <a
                 href="{{ link.url | relative_url }}"
@@ -23,10 +26,11 @@
             </li>
           {%- endfor -%}
         </ul>
-        <button class="palette__toggle" type="button" aria-label="검색과 명령 (⌘K)" title="검색과 명령 (⌘K)">
+        <button class="palette__toggle" type="button" aria-label="{{ T.palette_label }}" title="{{ T.palette_label }}">
           <i class="fas fa-magnifying-glass" aria-hidden="true"></i><kbd class="palette__kbd">⌘K</kbd>
         </button>
-        <button class="theme__toggle" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
+        <a class="lang__toggle" href="{{ T.switch_home | relative_url }}" data-lang-toggle hreflang="{% if L == 'en' %}ko{% else %}en{% endif %}" title="{{ T.switch_title }}">{{ T.switch_label }}</a>
+        <button class="theme__toggle" type="button" aria-label="{{ T.theme_label }}" title="{{ T.theme_label }}">
           <i class="fas fa-moon" aria-hidden="true"></i>
         </button>
         {% if site.search == true %}

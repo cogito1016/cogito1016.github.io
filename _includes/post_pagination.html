@@ -1,15 +1,16 @@
 {%- comment -%} 이전/다음 글: 제목까지 보여 줍니다 (테마 기본 파일을 덮어씀) {%- endcomment -%}
+{%- assign page_lang = page.lang | default: "ko" -%}{%- assign T = site.data.i18n[page_lang] -%}
 {% if page.previous or page.next %}
-  <nav class="pagination post-nav" aria-label="이전 글, 다음 글">
+  <nav class="pagination post-nav" aria-label="{{ T.prev_next_label }}">
     {% if page.previous %}
       <a href="{{ page.previous.url | relative_url }}" class="pagination--pager post-nav__item">
-        <span class="post-nav__label">← 이전 글</span>
+        <span class="post-nav__label">{{ T.prev }}</span>
         <span class="post-nav__title">{{ page.previous.title | markdownify | strip_html | strip }}</span>
       </a>
     {% else %}<span class="post-nav__item post-nav__item--empty"></span>{% endif %}
     {% if page.next %}
       <a href="{{ page.next.url | relative_url }}" class="pagination--pager post-nav__item post-nav__item--next">
-        <span class="post-nav__label">다음 글 →</span>
+        <span class="post-nav__label">{{ T.next }}</span>
         <span class="post-nav__title">{{ page.next.title | markdownify | strip_html | strip }}</span>
       </a>
     {% else %}<span class="post-nav__item post-nav__item--empty"></span>{% endif %}
