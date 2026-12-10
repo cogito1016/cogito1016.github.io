@@ -6,8 +6,8 @@ permalink: /privacy-policy/
 
 # 개인정보처리방침
 
-**최종 업데이트**: 2025년 6월 25일  
-**효력 발생일**: 2025년 7월 2일
+**최종 업데이트**: 2026년 12월 11일 (댓글 기능 반영)  
+**효력 발생일**: 2026년 12월 18일
 
 이 개인정보처리방침은 **제이든의 개발 블로그** (https://cogito1016.github.io)에서 어떤 정보를 수집하고, 어떻게 사용하며, 어떻게 보호하는지에 대해 설명합니다.
 
@@ -31,9 +31,16 @@ permalink: /privacy-policy/
 - Google Analytics 추적을 위한 기술적 쿠키
 - 세션 관리를 위한 임시 쿠키
 
-### 2. 직접 제공하는 정보
+### 2. 댓글을 남길 때 제공되는 정보
 
-현재 본 블로그에서는 **댓글 시스템이나 회원가입 기능이 없어** 사용자가 직접 제공하는 개인정보는 수집하지 않습니다.
+글 아래 댓글은 GitHub Discussions를 사용하는 **giscus**로 운영됩니다. 별도의 회원가입은 없습니다.
+
+- 댓글을 쓰려면 **GitHub 계정으로 로그인**해야 합니다.
+- 작성한 댓글과 반응, 그리고 GitHub 사용자 이름과 프로필 사진이 이 블로그 저장소([cogito1016/cogito1016.github.io](https://github.com/cogito1016/cogito1016.github.io/discussions))의 **GitHub Discussions에 공개적으로 저장**됩니다.
+- 블로그 운영자는 이 정보를 GitHub와 별도로 수집하거나 보관하지 않습니다.
+- 내가 쓴 댓글은 GitHub에서 언제든 직접 수정하거나 삭제할 수 있습니다.
+
+댓글을 남기지 않는 방문자는 직접 제공하는 개인정보가 없습니다.
 
 ## 🎯 정보 사용 목적
 
@@ -72,6 +79,13 @@ permalink: /privacy-policy/
 - **목적**: 웹사이트 방문 통계 분석
 - **정책**: [Google 개인정보처리방침](https://policies.google.com/privacy) 적용
 
+### giscus (댓글)
+
+글 아래 댓글 기능은 **giscus**를 사용합니다:
+
+- **동작 방식**: 댓글을 GitHub Discussions에 저장하는 오픈소스 댓글 위젯
+- **정책**: [giscus 개인정보처리방침](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md), [GitHub 개인정보처리방침](https://docs.github.com/en/github/site-policy/github-privacy-statement) 적용
+
 ### GitHub Pages
 
 본 사이트는 **GitHub Pages**에서 호스팅됩니다:
@@ -102,7 +116,7 @@ permalink: /privacy-policy/
 
 본 개인정보처리방침은 다음의 경우 업데이트될 수 있습니다:
 
-- **새로운 기능 추가**: 댓글 시스템, 이메일 구독 등
+- **새로운 기능 추가**: 이메일 구독 등
 - **법적 요구사항 변경**: 관련 법령 개정
 - **서비스 정책 변경**: 사용하는 제3자 서비스 변경
 - **효력 발생**: 변경 공지 후 7일 후부터 적용

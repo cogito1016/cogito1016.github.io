@@ -9,8 +9,8 @@ ko_url: /privacy-policy/
 
 *This is an English translation of the [Korean privacy policy](/privacy-policy/). If the two differ, the Korean version applies.*
 
-**Last updated**: June 25, 2025  
-**Effective date**: July 2, 2025
+**Last updated**: December 11, 2026 (added comments)  
+**Effective date**: December 18, 2026
 
 This privacy policy explains what information **Jayden's Dev Blog** (https://cogito1016.github.io) collects, how it is used, and how it is protected.
 
@@ -34,9 +34,16 @@ This website uses **Google Analytics** to automatically collect the following in
 - Technical cookies used for Google Analytics tracking
 - Temporary cookies for session management
 
-### 2. Information you provide directly
+### 2. Information provided when you comment
 
-At present, this blog **has no comment system or sign-up feature**, so it does not collect personal information that users provide directly.
+Comments under posts are powered by **giscus**, which uses GitHub Discussions. There is no separate sign-up.
+
+- To comment, you need to **sign in with your GitHub account**.
+- Your comments and reactions, along with your GitHub username and profile picture, are **stored publicly in GitHub Discussions** on this blog's repository ([cogito1016/cogito1016.github.io](https://github.com/cogito1016/cogito1016.github.io/discussions)).
+- The blog operator does not collect or keep this information separately from GitHub.
+- You can edit or delete your own comments on GitHub at any time.
+
+Visitors who don't comment provide no personal information directly.
 
 ## 🎯 How the information is used
 
@@ -75,6 +82,13 @@ This site uses **Google Analytics**:
 - **Purpose**: website traffic analysis
 - **Policy**: the [Google Privacy Policy](https://policies.google.com/privacy) applies
 
+### giscus (comments)
+
+Comments under posts use **giscus**:
+
+- **How it works**: an open-source comment widget that stores comments in GitHub Discussions
+- **Policy**: the [giscus privacy policy](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md) and the [GitHub Privacy Statement](https://docs.github.com/en/github/site-policy/github-privacy-statement) apply
+
 ### GitHub Pages
 
 This site is hosted on **GitHub Pages**:
@@ -105,7 +119,7 @@ If you have any questions about privacy, feel free to get in touch:
 
 This privacy policy may be updated when:
 
-- **New features are added**: such as a comment system or email subscription
+- **New features are added**: such as email subscription
 - **Legal requirements change**: relevant laws are amended
 - **Service policies change**: the third-party services used change
 - **Effective date**: changes take effect 7 days after notice
