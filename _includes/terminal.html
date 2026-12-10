@@ -1,0 +1,18 @@
+{%- comment -%}
+  홈 터미널. 처음에는 자동으로 몇 줄을 입력하고, 그다음 방문자가 직접 명령을 칠 수 있습니다.
+  명령 처리는 assets/js/blog.js 의 Terminal 부분에 있습니다.
+{%- endcomment -%}
+<div class="term" data-terminal aria-label="인터랙티브 터미널">
+  <div class="term__bar">
+    <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term__title">jayden@blog: ~</span>
+    <span class="term__hint">help</span>
+  </div>
+  <div class="term__screen" data-term-screen tabindex="-1">
+    <noscript><p>자바스크립트를 켜면 터미널을 써 볼 수 있어요.</p></noscript>
+  </div>
+  <form class="term__form" data-term-form autocomplete="off">
+    <label class="term__prompt" for="term-input"><span class="u">jayden</span>@blog <span class="p">~ $</span></label>
+    <input id="term-input" class="term__input" data-term-input type="text" spellcheck="false" autocapitalize="off" aria-label="터미널 명령 입력" placeholder="help 를 입력해 보세요">
+  </form>
+</div>

@@ -1,81 +1,53 @@
 <!-- start custom footer snippets -->
 
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress__bar"></div></div>
+<div class="reading-left" aria-hidden="true"></div>
 <button class="back-to-top" type="button" aria-label="맨 위로" title="맨 위로"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
 
+<!-- 명령 팔레트 (⌘K) -->
+<div class="palette" data-palette hidden>
+  <div class="palette__backdrop" data-palette-close></div>
+  <div class="palette__panel" role="dialog" aria-modal="true" aria-label="검색과 명령">
+    <div class="palette__search">
+      <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <input class="palette__input" data-palette-input type="text" placeholder="글 검색, 또는 명령 입력…" aria-label="검색어" autocomplete="off" spellcheck="false">
+      <kbd>esc</kbd>
+    </div>
+    <ul class="palette__list" data-palette-list role="listbox"></ul>
+    <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>↵</kbd> 열기</span><span><kbd>?</kbd> 단축키</span></div>
+  </div>
+</div>
+
+<!-- 단축키 도움말 -->
+<div class="shortcuts" data-shortcuts hidden>
+  <div class="palette__backdrop" data-shortcuts-close></div>
+  <div class="shortcuts__panel" role="dialog" aria-modal="true" aria-label="키보드 단축키">
+    <p class="shortcuts__title">키보드 단축키</p>
+    <dl>
+      <dt><kbd>⌘</kbd><kbd>K</kbd> / <kbd>/</kbd></dt><dd>검색과 명령</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>홈에서 글 이동</dd>
+      <dt><kbd>↵</kbd></dt><dd>선택한 글 열기</dd>
+      <dt><kbd>t</kbd></dt><dd>다크 모드 전환</dd>
+      <dt><kbd>g</kbd> <kbd>h</kbd></dt><dd>홈으로</dd>
+      <dt><kbd>?</kbd></dt><dd>이 도움말</dd>
+    </dl>
+  </div>
+</div>
+
 <script>
-(function () {
-  var LIGHT_CSS = "{{ '/assets/css/main.css' | relative_url }}";
-  var DARK_CSS = "{{ '/assets/css/main-dark.css' | relative_url }}";
-
-  /* 다크 모드 토글 */
-  function giscusTheme(theme) {
-    var frame = document.querySelector("iframe.giscus-frame");
-    if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, "https://giscus.app");
-  }
-  function applyTheme(theme) {
-    window.__blogTheme = theme;
-    document.documentElement.setAttribute("data-theme", theme);
-    var link = document.querySelector('link[rel="stylesheet"][href$="/assets/css/main.css"], link[rel="stylesheet"][href$="/assets/css/main-dark.css"]');
-    if (link) {
-      var href = theme === "dark" ? DARK_CSS : LIGHT_CSS;
-      if (link.getAttribute("href") !== href) {
-        link.addEventListener("load", function () { window.dispatchEvent(new Event("resize")); }, { once: true });
-        link.href = href;
-      }
-    }
-    var icon = document.querySelector(".theme__toggle i");
-    if (icon) icon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
-    giscusTheme(theme);
-  }
-  applyTheme(window.__blogTheme || "light");
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest(".theme__toggle")) return;
-    var next = window.__blogTheme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", next); } catch (err) {}
-    applyTheme(next);
-  });
-  // 댓글(giscus)이 뜨고 나면 현재 테마를 맞춰 줍니다
-  window.addEventListener("message", function onGiscus(e) {
-    if (e.origin !== "https://giscus.app") return;
-    giscusTheme(window.__blogTheme);
-    window.removeEventListener("message", onGiscus);
-  });
-
-  // 웹폰트가 늦게 적용되면 메뉴 폭 계산을 다시 합니다
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { window.dispatchEvent(new Event("resize")); });
-  }
-
-  /* 본문 이미지 클릭 확대: 링크로 감싸면 테마의 Magnific Popup이 붙습니다 */
-  document.querySelectorAll(".page__content img").forEach(function (img) {
-    if (img.closest("a")) return;
-    var a = document.createElement("a");
-    a.href = img.currentSrc || img.src;
-    a.className = "image-popup";
-    img.parentNode.insertBefore(a, img);
-    a.appendChild(img);
-  });
-
-  /* 읽기 진행 바, 맨 위로 버튼 */
-  var bar = document.querySelector(".reading-progress__bar");
-  var topBtn = document.querySelector(".back-to-top");
-  var content = document.querySelector(".page__content");
-  function onScroll() {
-    var y = window.scrollY || document.documentElement.scrollTop;
-    topBtn.classList.toggle("is-visible", y > 600);
-    if (content && document.body.classList.contains("layout--single")) {
-      var start = content.getBoundingClientRect().top + y;
-      var end = start + content.offsetHeight - window.innerHeight;
-      var p = end > start ? Math.min(1, Math.max(0, (y - start) / (end - start))) : 0;
-      bar.style.width = (p * 100) + "%";
-    }
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
-
-})();
+  window.BLOG = {
+    lightCss: "{{ '/assets/css/main.css' | relative_url }}",
+    darkCss: "{{ '/assets/css/main-dark.css' | relative_url }}",
+    searchIndex: "{{ '/assets/data/search.json' | relative_url }}",
+    home: "{{ '/' | relative_url }}",
+    about: "{{ '/about/' | relative_url }}",
+    series: "{{ '/series/' | relative_url }}",
+    archive: "{{ '/year-archive/' | relative_url }}",
+    rss: "{{ '/feed.xml' | relative_url }}",
+    github: "https://github.com/cogito1016",
+    buildTime: "{{ site.time | date: '%Y-%m-%d %H:%M' }}"
+  };
 </script>
+<script src="{{ '/assets/js/blog.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <!-- end custom footer snippets -->

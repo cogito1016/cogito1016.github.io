@@ -1,44 +1,57 @@
 ---
 layout: default
 ---
-{%- comment -%} 홈: 소개 + 연도별 글 목록 {%- endcomment -%}
+{%- comment -%} 홈: 인터랙티브 터미널 소개 + 글쓰기 잔디 + 연도별 글 목록 {%- endcomment -%}
 <div id="main" role="main">
   <div class="home">
     <section class="home-intro">
-      {% if site.author.avatar %}<img class="home-intro__avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" width="64" height="64">{% endif %}
-      <h1 class="home-intro__title">{{ site.data.home.title | newline_to_br }}</h1>
-      <p class="home-intro__text">{{ site.data.home.intro }}</p>
-      <ul class="home-intro__links">
-        <li><a href="{{ '/about/' | relative_url }}">소개</a></li>
-        {%- for link in site.author.links -%}
-          {%- unless link.url contains "mailto:" -%}
-          <li><a href="{{ link.url }}" target="_blank" rel="noopener"><i class="{{ link.icon }}" aria-hidden="true"></i>{{ link.label }}</a></li>
-          {%- endunless -%}
-        {%- endfor -%}
-        <li><a href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-fw fa-rss" aria-hidden="true"></i>RSS</a></li>
-      </ul>
+      <canvas class="dot-field" aria-hidden="true"></canvas>
+      <div class="home-intro__body">
+        <p class="home-intro__hello"><span class="status-dot" aria-hidden="true"></span>{{ site.author.name }} · {{ site.data.home.role }}</p>
+        <h1 class="home-intro__title">{{ site.data.home.title | newline_to_br }}</h1>
+        <p class="home-intro__text">{{ site.data.home.intro }}</p>
+        <ul class="home-intro__links">
+          <li><a href="{{ '/about/' | relative_url }}">소개</a></li>
+          {%- for link in site.author.links -%}
+            {%- unless link.url contains "mailto:" -%}
+            <li><a href="{{ link.url }}" target="_blank" rel="noopener"><i class="{{ link.icon }}" aria-hidden="true"></i>{{ link.label }}</a></li>
+            {%- endunless -%}
+          {%- endfor -%}
+          <li><a href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-fw fa-rss" aria-hidden="true"></i>RSS</a></li>
+        </ul>
+      </div>
+
+      {% include terminal.html %}
     </section>
 
+    {% include activity.html %}
+
+    <div class="post-list" data-keyboard-list>
     {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
     {% for year in years %}
-    <section class="post-year" aria-label="{{ year.name }}년 글">
-      <h2 class="post-year__label">{{ year.name }}</h2>
+    <section class="post-year" id="y{{ year.name }}" aria-label="{{ year.name }}년 글">
+      <h2 class="post-year__label">{{ year.name }}<span class="post-year__count">{{ year.items.size }}편</span></h2>
       <ul class="post-year__list">
         {% for post in year.items %}
         <li class="post-row">
-          <a href="{{ post.url | relative_url }}">
-            <h3 class="post-row__title">{{ post.title }}</h3>
+          <a href="{{ post.url | relative_url }}" data-post-link>
+            <h3 class="post-row__title" style="view-transition-name: p-{{ post.url | slugify }}">{{ post.title }}</h3>
             {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
             {% if summary != "" %}<p class="post-row__desc">{{ summary }}</p>{% endif %}
             <p class="post-row__meta">
               <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
               {% if post.categories.size > 0 %}<span class="dot">·</span>{{ post.categories | first }}{% endif %}
+              {% assign words = post.content | strip_html | number_of_words %}<span class="dot">·</span>{{ words | divided_by: 200 | at_least: 1 }}분
             </p>
+            <span class="post-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>
         {% endfor %}
       </ul>
     </section>
     {% endfor %}
+    </div>
+
+    <p class="home-hint" aria-hidden="true"><kbd>j</kbd><kbd>k</kbd> 글 이동 · <kbd>↵</kbd> 열기 · <kbd>⌘K</kbd> 검색 · <kbd>?</kbd> 단축키</p>
   </div>
 </div>

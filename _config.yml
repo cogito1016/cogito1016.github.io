@@ -61,7 +61,7 @@ atom_feed:
   path: # blank (default) uses feed.xml
   hide: # true, false (default)
   excerpt_only: true
-search: true # true, false (default)
+search: false # 사이트 검색은 명령 팔레트(⌘K)가 맡습니다 (assets/data/search.json)
 search_full_content: true # true, false (default)
 search_provider: lunr # lunr (default), algolia, google
 lunr:

@@ -35,7 +35,7 @@ layout: default
           <p class="page__eyebrow"><a href="{{ cat | slugify | prepend: '#' | prepend: site.category_archive.path | relative_url }}">{{ cat }}</a></p>
           {% endif %}
           {% if page.title -%}
-          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+          <h1 id="page-title" class="page__title p-name" itemprop="headline"{% if page.collection == "posts" %} style="view-transition-name: p-{{ page.url | slugify }}"{% endif %}>
             <a href="{{ page.url | absolute_url }}" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
           </h1>
           {%- endif %}
