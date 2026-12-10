@@ -26,5 +26,5 @@
 {% endif %}
 
 <div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ T.site_title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.<br>
-  <a href="{{ '/privacy-policy/' | relative_url }}">Privacy Policy</a> | <a href="{{ '/terms-of-service/' | relative_url }}">Terms of Service</a>
+  <a href="{{ T.home | append: 'privacy-policy/' | relative_url }}">Privacy Policy</a> | <a href="{{ T.home | append: 'terms-of-service/' | relative_url }}">Terms of Service</a>
 </div>

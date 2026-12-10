@@ -16,6 +16,12 @@ main:
 main_en:
   - title: "Posts"
     url: /en/
+  - title: "Category"
+    url: /en/categories/
+  - title: "Tag"
+    url: /en/tags/
+  - title: "Series"
+    url: /en/series/
   - title: "About"
     url: /en/about/
   - title: "Contact"

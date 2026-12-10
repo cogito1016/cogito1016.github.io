@@ -44,8 +44,8 @@
     home: "{{ T.home | relative_url }}",
     about: "{{ T.about | relative_url }}",
     contact: "{{ T.contact | relative_url }}",
-    series: "{% if L == 'ko' %}{{ '/series/' | relative_url }}{% endif %}",
-    archive: "{% if L == 'ko' %}{{ '/year-archive/' | relative_url }}{% endif %}",
+    series: "{% if L == 'en' %}{{ '/en/series/' | relative_url }}{% else %}{{ '/series/' | relative_url }}{% endif %}",
+    archive: "{% if L == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/year-archive/' | relative_url }}{% endif %}",
     rss: "{{ T.feed | relative_url }}",
     github: "https://github.com/cogito1016",
     buildTime: "{{ site.time | date: '%Y-%m-%d %H:%M' }}"

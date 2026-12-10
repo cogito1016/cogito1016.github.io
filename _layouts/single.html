@@ -37,7 +37,7 @@ layout: default
         <header>
           {% if page.categories.size > 0 or other_url %}{% assign cat = page.categories | first %}
           <p class="page__eyebrow">
-            {%- if cat and L == 'en' -%}<span>{{ cat }}</span>{%- elsif cat -%}<a href="{{ cat | slugify | prepend: '#' | prepend: site.category_archive.path | relative_url }}">{{ cat }}</a>{%- endif -%}
+            {%- if cat and L == 'en' -%}<a href="{{ cat | slugify | prepend: '/en/categories/#' | relative_url }}">{{ cat }}</a>{%- elsif cat -%}<a href="{{ cat | slugify | prepend: '#' | prepend: site.category_archive.path | relative_url }}">{{ cat }}</a>{%- endif -%}
             {%- if other_url -%}<a class="page__lang" href="{{ other_url | relative_url }}" hreflang="{% if L == 'en' %}ko{% else %}en{% endif %}" lang="{% if L == 'en' %}ko{% else %}en{% endif %}">{{ T.read_other }}</a>{%- endif -%}
           </p>
           {% endif %}

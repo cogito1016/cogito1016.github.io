@@ -16,7 +16,7 @@
       {%- assign T = site.data.i18n.ko -%}
     {%- endif -%}
     <nav class="series-box" aria-label="{{ T.series_toc }}">
-      <p class="series-box__title"><i class="fas fa-layer-group" aria-hidden="true"></i> {{ T.series }}: {% if page.lang == "en" %}{{ series_title }}{% else %}<a href="{{ '/series/' | relative_url }}#{{ series_key }}">{{ series_title }}</a>{% endif %} <span class="series-box__count">({{ series_posts.size }}{{ T.count_unit }})</span></p>
+      <p class="series-box__title"><i class="fas fa-layer-group" aria-hidden="true"></i> {{ T.series }}: {% if page.lang == "en" %}<a href="{{ '/en/series/' | relative_url }}#{{ series_key }}">{{ series_title }}</a>{% else %}<a href="{{ '/series/' | relative_url }}#{{ series_key }}">{{ series_title }}</a>{% endif %} <span class="series-box__count">({{ series_posts.size }}{{ T.count_unit }})</span></p>
       <ol class="series-box__list">
         {%- for p in series_posts -%}
           <li{% if p.url == page.url %} class="is-current"{% endif %}>
