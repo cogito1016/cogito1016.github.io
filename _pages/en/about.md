@@ -5,7 +5,7 @@ permalink: /en/about/
 lang: en
 locale: en-US
 ko_url: /about/
-description: "About Jayden (Jaehyeong Kim), a backend developer: what I work on, what I care about, open source, and what I write here."
+description: "About Jayden (Jaehyeong Kim), a backend developer working on commerce: what I write about here and what I am working on now."
 author_profile: false
 ---
 
@@ -22,16 +22,21 @@ author_profile: false
   </div>
 </div>
 
-Hi, I'm Jayden, a backend developer.
+Hi, I'm Jayden, a backend developer working on commerce.
 
-I started out as a full-stack developer in 2020 and now focus on the backend. I work in a cross-functional squad, and even when I'm building a single feature I like to follow the "why is this slow?" and "why was it designed this way?" questions all the way down. This blog is where I write those investigations up.
+I've been writing software since 2020, and these days I own product and order features from policy through production. When something breaks, I like to follow the "why" all the way down. A good part of that work now happens with AI agents, and I spend a lot of time thinking about what needs more checking now that things move faster.
 
-## What I work on
+## What I write about here
 
-- **Performance:** I like improvements you can measure, such as cutting a lookup from 4,000 calls per second to 200, or collapsing a query that ran once per product into a single call.
-- **API and data design:** cursor-based paging, and structures like a ranking system that keeps working when the requirements change.
-- **Working with AI tools:** I bring Claude Code and MCP into real projects, and I also write down what gets lost when things get faster.
-- **Open source:** I publish tools I built for myself, and when I hit a bug in a library I use, I try to fix it upstream.
+- **Working with AI agents:** what worked and what didn't when I brought them into real work. ([Why I switched AI coding tools twice](/en/ai-tool/switching-ai-coding-tools/) · [Build fast, or learn properly?](/en/ai-tool/ai-development-dilemma-productivity-vs-learning/))
+- **Digging into slow and broken things:** query and database problems traced to the end. ([How we cut 4,000 calls per second down to 200](/en/db/reduceQureyRequest/) · [The MySQL UPDATE trap](/en/db/the-trap-of-the-mysql-update-set-statement/))
+- **Tools I built:** things I made for my own use, and open-source contributions. ([Jaydash](/en/open-source/jaydash-first-open-source/) · [SwiftTerm PR #889](https://github.com/migueldeicaza/SwiftTerm/pull/889))
+
+## Now <small>December 2026</small>
+
+- Follow-up work on a product search filter that just shipped
+- Moving legacy features to a new architecture
+- Writing down how to verify code I hand off to AI agents
 
 ## Stack
 
@@ -39,20 +44,8 @@ I started out as a full-stack developer in 2020 and now focus on the backend. I 
   <dt>Backend</dt><dd>NestJS, Node.js, TypeScript, Go, Python</dd>
   <dt>Data</dt><dd>MySQL, TypeORM, Knex</dd>
   <dt>Cloud</dt><dd>AWS</dd>
-  <dt>AI</dt><dd>Claude Code, MCP, Bedrock, LangChain</dd>
+  <dt>AI</dt><dd>Claude Code, Codex, MCP, Bedrock, LangChain</dd>
   <dt>Other</dt><dd>Swift/SwiftUI (side projects)</dd>
 </dl>
-
-## Open source
-
-- **[Jaydash](https://github.com/cogito1016/Jaydash):** a macOS side panel that sits next to your screen. It brings your calendar, system stats, Docker, notes, and a terminal into one place, and it's my first public open-source project. ([the story](/en/open-source/jaydash-first-open-source/))
-- **[SwiftTerm](https://github.com/migueldeicaza/SwiftTerm):** I found a bug in the Swift terminal library that Jaydash uses and sent my first pull request. ([#889](https://github.com/migueldeicaza/SwiftTerm/pull/889))
-
-## Where to start
-
-- [How we cut 4,000 calls per second down to 200](/en/db/reduceQureyRequest/)
-- [The MySQL UPDATE trap: multi-column updates are applied in order](/en/db/the-trap-of-the-mysql-update-set-statement/)
-- [Claude Code at work: a business module in four hours](/en/ai-tool/Claude-Code-Practical-Application-Day-1/)
-- [Build fast, or learn properly?](/en/ai-tool/ai-development-dilemma-productivity-vs-learning/)
 
 Posts were first written in Korean; the English versions are translations. If you have thoughts on a post or a topic you'd like to talk about, feel free to [get in touch](/en/contact/).
