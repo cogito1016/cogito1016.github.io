@@ -7,7 +7,7 @@ ko_url: /ai-tool/voice-is-the-next-interface/
 permalink: /en/ai-tool/voice-is-the-next-interface/
 ---
 
-Productivity inside the computer feels like it has nearly hit its ceiling.
+At least in my own work, productivity inside the computer feels like it has hit its ceiling.
 With AI, writing code, running tests and opening PRs now move along on their own once I give the instruction.
 
 But when I wanted to keep giving it work while doing chores, I got stuck somewhere unexpected:
@@ -42,73 +42,74 @@ Even with a voice mode, without this the work stops right there while I'm not lo
 
 ## 3. What stopped me from building it: the terms
 
-Just filing a request and waiting felt like too little, so I decided to build something myself.
+Just filing a request and waiting felt like too little, so I thought about building something myself.
 The plan was a Chrome extension: on the web page, it would read the coordinator's replies aloud, transcribe what I said, put it in the input box and send it.
 
 Before building, I checked the terms of service first.
 The problem was the "type and send" part. The terms say that, unless you use an API key or have explicit permission, you may not **access the service through automated means such as a bot or script.** ([Anthropic Consumer Terms](https://www.anthropic.com/legal/consumer-terms))
 An extension I made for my own convenience could get my account suspended.
 
-After some thought, I accepted the risk and decided to build it **for my own use only.** If I ever published anything, it would be a read-aloud-only version.
+So I **looked into the extension and put it on hold.** A read-aloud-only version might be fine, but I decided not to build the part that types and sends for me.
 
 ## 4. But the web already had it
 
-When I opened the project page on the web to try the extension, there was a button next to the input box I hadn't seen before:
+Then I opened the project page on the web and found a button next to the input box I hadn't seen before:
 **"Claude와 대화하기" ("Talk with Claude" in my Korean UI).** Projects on the web already had a voice mode.
 
-I tried it right away, handing off work by voice as if on a phone call.
+I tried it right away, **while actually washing the dishes**, handing off work by voice as if on a phone call. The tasks were simple ones: a quick web search and a code change.
 
 - When I asked out loud, **a thread opened.**
-- Midway, it **told me the progress out loud.**
+- Midway, it **told me the progress out loud**, the same way the coordinator passes along a thread's progress as it goes.
 - When the thread finished, it **read me a summary of the result.**
 
-It worked much better than I expected. "Ask, wait, listen" all happened within a single call, without looking at the screen.
-I dropped the extension on the spot. There was no reason to rebuild an existing feature while taking on the terms-of-service risk.
+Here's what it was like:
 
-One more thing was interesting.
-For casual chat, the voice partner answered right away. But when I asked something specific, like "what did we decide for that icon?", it said "let me check" and came back a moment later with the correct answer.
-**My guess** is that a fast voice responder handles the conversation and passes concrete tasks and questions to the coordinator. The official docs don't describe this, so I couldn't confirm it.
+- **The waiting didn't feel frustrating.** Hearing progress along the way made the wait fine.
+- **It understood me even with the water running.** The recognition felt better than macOS dictation.
+- **There was no moment where voice failed and I had to look at the screen.** It never misheard me in a way I had to correct.
 
-The one letdown is that this is still web-only. The Mac desktop app I use at home still has no voice button.
+At first I had one worry: that voice mode would lose the project's context and go off on its own track.
+In practice, that only applied to light back-and-forth. The voice partner answered short small talk itself, but **important requests ended up going to the coordinator.** When I asked something specific, like "what did we decide for that icon?", it said "let me check" and came back a moment later with the correct answer.
+So the flow of work never broke. How it's split internally isn't described in the official docs, so this is just what I felt from using it.
+
+"Ask, wait, listen" all happened within a single call, without looking at the screen.
+The extension I had put on hold was no longer needed at all.
+
+The one letdown is that this is still web-only. The Mac desktop app I mainly use at home still has no voice button.
 
 ## 5. It wasn't just me
 
-Just as several of the same requests were open on GitHub, there's a lot of movement toward voice elsewhere too.
+Things are moving the same way elsewhere. Google said 63% of Gemini app users talk with it by voice. ([Google Korea blog](https://blog.google/intl/ko-kr/company-news/inside-google/gemini-one-billion-monthly-users-kr/))
+OpenAI is rolling out voice that can start Codex tasks and report progress, blockers and results out loud. ([OpenAI docs](https://learn.chatgpt.com/codex/features/voice)) It's almost exactly what I wanted while washing the dishes.
 
-- Google said the Gemini app passed 1 billion monthly users and that **63% of them talk with Gemini directly by voice.** ([Google Korea blog](https://blog.google/intl/ko-kr/company-news/inside-google/gemini-one-billion-monthly-users-kr/))
-- OpenAI is rolling out voice in its desktop app that can **start Codex tasks by voice and report progress, blockers and results out loud.** ([OpenAI docs](https://learn.chatgpt.com/codex/features/voice))
+## 6. What works by voice, and what needs eyes
 
-The second one in particular is almost exactly what I wanted while washing the dishes.
-"Giving work to an agent by voice" is a direction that has already started shipping in products.
+The tasks I handed off this time were simple, so voice was enough. But as work gets bigger, a moment always comes when you need to see something. So I tried setting a rule.
 
-## 6. When you do need to see: smart glasses
+**If it can be undone and fits in a sentence or two, voice is enough. If it can't be undone, or you have to read the content itself to decide, you need a screen.**
 
-Speaking to give work and listening for results now works. What's left are **the moments when you do need to see something.**
-A code diff, or a decision with several options, is hard to take in by ear alone. So I looked at how far smart glasses have come.
+| Voice is enough | Needs a screen |
+| --- | --- |
+| Assigning a task | Reviewing a code diff |
+| Hearing progress and a summary of results | Confirming the target of something irreversible, like a deploy, merge or delete |
+| A short answer like "yes, go ahead" | A decision with many options, or numbers and tables to compare |
+| Picking one of two or three options | Checking a UI design or screenshot |
 
-- **AI glasses without a display** are already on sale. Google and Samsung's glasses launched in Korea too, at KRW 650,000 to 700,000. ([SamMobile](https://www.sammobile.com/news/samsung-intelligent-eyewear-smart-glasses-available-launch-price/))
-- **Glasses with a small display** are out as well. They show messages, directions and live captions. That's enough for a notification or an approve button, but too small to read a diff. ([Meta](https://about.fb.com/news/2025/09/meta-ray-ban-display/))
-- **True AR that overlays your view** is still for early adopters. It costs over $2,000, and with AR running continuously the battery lasts about an hour. ([Snap](https://newsroom.snap.com/specs-start-shipping-today?lang=en-US))
+If every item on the right sends me back to the screen, my hands and eyes still aren't free.
+What I need is "a screen that shows only what I must see, just for a moment." Smart glasses with a small display do about that much today. They show messages and captions, too small to read a diff, but enough for an approve button and a one-line summary. ([Meta](https://about.fb.com/news/2025/09/meta-ray-ban-display/))
 
-A developer preview for putting text and buttons on that small display has opened too. ([Meta for Developers](https://developers.meta.com/blog/build-for-display-glasses/))
-"Give work by voice, and glance at a summary and an approve button in your glasses" is now something you could build yourself.
-
-## 7. Wrapping up: the next bottleneck is between people and computers
-
-Here's what I took away.
+## 7. Wrapping up: if the bottleneck moved, here's what's needed
 
 Thanks to AI, work gets done **inside** the computer remarkably fast.
 But the **channel** I use to direct and check that work is still a keyboard and a screen. The bottleneck has moved there.
 
-The web voice mode widened that channel a little, but some things are still missing:
+The web voice mode widened that channel a little. The Mac desktop app I use at home still has no voice. Beyond that, for hands and eyes to be truly free, three more things are needed:
 
-- **The Mac desktop app I use at home has no voice.**
-- **Being told about a blocked thread out loud and unblocking it by voice** is the part I requested, and I haven't been able to try it yet.
+1. **Spoken alerts.** When a thread finishes or starts waiting on me, tell me out loud instead of with an on-screen notification.
+2. **Spoken approvals.** For anything in the left column, my spoken answer should go straight to the thread.
+3. **Showing only what must be seen.** Pick out only the items in the right column and flash them on the nearest screen, glasses or phone.
 
-So for now, I plan to **make the most of the web and mobile apps** to stay productive even when my hands and eyes are busy.
+Items 1 and 2 are what I requested in [#116766](https://github.com/anthropics/claude-code/issues/116766), and I haven't been able to try them yet. Item 3 is where I think smart glasses fit best.
 
-Most of the time, voice is enough. Give the task, hear the progress, say "yes, go ahead."
-A screen only needs to be there **when there's something you really have to see.**
-
-For keeping that "occasional screen" always on you, smart glasses look like the strongest candidate.
+Until then, I plan to **make the most of the web and mobile apps** to stay productive even when my hands and eyes are busy.
 After productivity inside the computer comes productivity between the computer and the person.
