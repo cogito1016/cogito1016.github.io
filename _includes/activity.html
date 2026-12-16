@@ -23,7 +23,7 @@
         {%- endfor -%}
         {%- assign level = count | at_most: 3 -%}
         {%- if count > 0 -%}
-        <a class="activity__cell" data-level="{{ level }}" href="#y{{ y }}" data-tip="{{ y }}.{{ m }} · {{ count }}{{ T.count_unit }}{{ titles }}" aria-label="{{ y }}.{{ m }} · {{ count }}{{ T.count_unit }}"></a>
+        {%- if T.year_archive -%}<a class="activity__cell" data-level="{{ level }}" href="{{ T.year_archive | relative_url }}#{{ y }}" data-tip="{{ y }}.{{ m }} · {{ count }}{{ T.count_unit }}{{ titles }}" aria-label="{{ y }}.{{ m }} · {{ count }}{{ T.count_unit }}"></a>{%- else -%}<span class="activity__cell" data-level="{{ level }}" data-tip="{{ y }}.{{ m }} · {{ count }}{{ T.count_unit }}{{ titles }}"></span>{%- endif -%}
         {%- else -%}
         <span class="activity__cell" data-level="0" data-tip="{{ y }}.{{ m }} · 0{{ T.count_unit }}"></span>
         {%- endif -%}

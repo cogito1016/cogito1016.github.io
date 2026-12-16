@@ -329,6 +329,7 @@
   var listLinks = $all("[data-post-link]");
   var listIndex = -1;
   function focusRow(i) {
+    listLinks = $all("[data-post-link]").filter(function (a) { return a.offsetParent !== null; });
     if (!listLinks.length) return;
     listIndex = Math.max(0, Math.min(listLinks.length - 1, i));
     listLinks.forEach(function (a, k) { a.classList.toggle("is-focused", k === listIndex); });
@@ -646,4 +647,17 @@
     console.log("%c안녕하세요, 개발자님 👋", "font-size:14px;font-weight:700");
     console.log("이 블로그의 코드는 여기 있어요: https://github.com/cogito1016/cogito1016.github.io\n홈에서 터미널에 help 를 입력하거나, ⌘K 를 눌러 보세요.");
   }
+})();
+
+/* 홈 주제 목록: 더 보기 */
+(function () {
+  document.querySelectorAll("[data-topic-more]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var topic = btn.closest(".topic");
+      topic.classList.add("is-open");
+      btn.remove();
+      var first = topic.querySelector(".post-row--extra a");
+      if (first) first.focus({ preventScroll: true });
+    });
+  });
 })();

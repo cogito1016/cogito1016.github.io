@@ -713,3 +713,74 @@ div.highlighter-rouge[data-lang] {
 
   &.is-visible { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* 홈: 주제별 글 목록
+   ========================================================================== */
+
+.topic {
+  padding: 2rem 0 1rem;
+  border-top: 1px solid $border-color;
+
+  &__title {
+    margin: 0;
+    color: $text-color;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  &__count {
+    margin-inline-start: 0.5em;
+    color: $muted-text-color;
+    font-family: $monospace;
+    font-size: 0.6875rem;
+    font-weight: 400;
+  }
+
+  &__desc {
+    margin: 0.3rem 0 1rem;
+    color: $muted-text-color;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  &__more {
+    margin: 0 0 1rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    background: transparent;
+    color: $muted-text-color;
+    font-size: 0.8125rem;
+    cursor: pointer;
+
+    &:hover { border-color: $primary-color; color: $primary-color; }
+  }
+
+  .post-row--extra { display: none; }
+  &.is-open .post-row--extra { display: block; }
+}
+
+/* 주제 세 칸을 나란히. 좁은 화면에서는 위아래로 */
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+  border-top: 1px solid $border-color;
+
+  @include breakpoint(max-width $medium) { grid-template-columns: 1fr; }
+
+  .topic {
+    border-top: 0;
+
+    @include breakpoint(max-width $medium) { border-top: 1px solid $border-color; &:first-child { border-top: 0; } }
+  }
+
+  .topic__head { min-height: 4.4rem; @include breakpoint(max-width $medium) { min-height: 0; } }
+  .post-row { margin-bottom: 0.15rem; }
+  .post-row a { padding: 0.6rem 1.6rem 0.6rem 1rem; }
+  .post-row__title { margin: 0 0 0.2em; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; }
+  .post-row__meta { margin: 0; font-size: 0.75rem; }
+  .post-row__arrow { top: 0.6rem; right: 0.6rem; }
+  .topic__more { margin-top: 0.6rem; }
+}

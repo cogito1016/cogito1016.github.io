@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{%- comment -%} 홈: 인터랙티브 터미널 소개 + 글쓰기 잔디 + 연도별 글 목록 {%- endcomment -%}
+{%- comment -%} 홈: 인터랙티브 터미널 소개 + 글쓰기 잔디 + 주제별 글 목록 (주제는 _data/home.yml sections) {%- endcomment -%}
 {%- assign L = page.lang | default: "ko" -%}{%- assign T = site.data.i18n[L] -%}
 {%- if L == "en" -%}
   {%- assign H = site.data.home.en -%}{%- assign home_posts = site.en_posts | sort: "date" | reverse -%}
@@ -32,30 +32,27 @@ layout: default
 
     {% include activity.html posts=home_posts %}
 
-    <div class="post-list" data-keyboard-list>
-    {% assign years = home_posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-    {% for year in years %}
-    <section class="post-year" id="y{{ year.name }}" aria-label="{{ year.name }}{{ T.year_posts }}">
-      <h2 class="post-year__label">{{ year.name }}<span class="post-year__count">{{ year.items.size }}{% if year.items.size == 1 %}{{ T.count_one }}{% else %}{{ T.count_unit }}{% endif %}</span></h2>
-      <ul class="post-year__list">
-        {% for post in year.items %}
-        <li class="post-row">
-          <a href="{{ post.url | relative_url }}" data-post-link>
-            <h3 class="post-row__title" style="view-transition-name: p-{{ post.url | slugify }}">{{ post.title }}</h3>
-            {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
-            {% if summary != "" %}<p class="post-row__desc">{{ summary }}</p>{% endif %}
-            <p class="post-row__meta">
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
-              {% if post.categories.size > 0 %}<span class="dot">·</span>{{ post.categories | first }}{% endif %}
-              {% assign words = post.content | strip_html | number_of_words %}<span class="dot">·</span>{{ words | divided_by: 200 | at_least: 1 }}{{ T.minutes }}
-            </p>
-            <span class="post-row__arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endfor %}
+    {%- assign shown = 5 -%}
+    <div class="topics" data-keyboard-list>
+    {%- for s in H.sections -%}
+      {%- assign sp = home_posts | where_exp: "p", "s.categories contains p.categories[0]" -%}
+      <section class="topic" id="{{ s.key }}" aria-labelledby="topic-{{ s.key }}">
+        <header class="topic__head">
+          <h2 class="topic__title" id="topic-{{ s.key }}">{{ s.title | escape }}<span class="topic__count">{{ sp.size }}{% if sp.size == 1 %}{{ T.count_one }}{% else %}{{ T.count_unit }}{% endif %}</span></h2>
+          <p class="topic__desc">{{ s.desc }}</p>
+        </header>
+        <ul class="post-year__list topic__list" data-topic-list>
+          {%- for post in sp -%}
+            {%- if forloop.index > shown -%}{%- assign extra = true -%}{%- else -%}{%- assign extra = false -%}{%- endif -%}
+            {% include home-post-row.html post=post T=T extra=extra compact=true %}
+          {%- endfor -%}
+        </ul>
+        {%- if sp.size > shown -%}
+        {%- assign rest = sp.size | minus: shown -%}
+        <button type="button" class="topic__more" data-topic-more>{{ T.topic_more | replace: "N", rest }}</button>
+        {%- endif -%}
+      </section>
+    {%- endfor -%}
     </div>
 
     <p class="home-hint" aria-hidden="true"><kbd>j</kbd><kbd>k</kbd> {{ T.home_hint }}</p>

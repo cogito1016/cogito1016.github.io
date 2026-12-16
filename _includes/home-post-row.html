@@ -1,0 +1,17 @@
+{%- assign post = include.post -%}{%- assign T = include.T -%}
+<li class="post-row{% if include.extra %} post-row--extra{% endif %}">
+  <a href="{{ post.url | relative_url }}" data-post-link>
+    <h3 class="post-row__title" style="view-transition-name: p-{{ post.url | slugify }}">{{ post.title }}</h3>
+    {%- unless include.compact %}
+    {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
+    {% if summary != "" %}<p class="post-row__desc">{{ summary }}</p>{% endif %}
+    {%- endunless %}
+    <p class="post-row__meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      {%- unless include.compact %}
+        {% assign words = post.content | strip_html | number_of_words %}<span class="dot">·</span>{{ words | divided_by: 200 | at_least: 1 }}{{ T.minutes }}
+      {%- endunless %}
+      </p>
+    <span class="post-row__arrow" aria-hidden="true">→</span>
+  </a>
+</li>
