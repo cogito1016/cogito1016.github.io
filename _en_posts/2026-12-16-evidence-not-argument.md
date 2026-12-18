@@ -113,5 +113,9 @@ When there's no settled rule, what an outside contributor can offer isn't an arg
 
 There's one more thing this reminded me of.
 
-Looking back, the chance to offer evidence came from Miguel saying "I'm not sure" first.
-I'll admit I'm still afraid of saying "I don't know." This time, I watched those words open up a conversation.
+Looking back, the chance to offer evidence came from Miguel's first comment. Instead of a verdict, he said "I'm not sure" first.
+I later learned that Miguel co-founded GNOME, led Mono, and co-founded Xamarin.
+Even someone who has been doing this that long says "I don't know."
+
+I'll admit I'm still afraid of saying "I don't know." I always hesitate once more before I say it.
+This time, I saw again how those words can lead to a good conversation. I'm going to try to let go of that fear, little by little.
