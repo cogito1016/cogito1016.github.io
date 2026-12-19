@@ -254,6 +254,7 @@ kbd {
     word-break: break-all;
 
     &.is-err { color: #ff7b72; }
+    &.is-pending { visibility: hidden; }
     &.is-help { display: grid; grid-template-columns: 11rem 1fr; }
   }
 

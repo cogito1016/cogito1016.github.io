@@ -613,15 +613,46 @@
         else setTimeout(function () { shown.classList.remove("is-typing"); shown.remove(); done(); }, 250);
       })();
     }
+    // 자동 실행 결과는 한 번에 뜨지 않고 한 줄씩 나타나게 합니다.
+    function revealFrom(start, done) {
+      var lines = Array.prototype.slice.call(screen.children, start);
+      if (reduceMotion || !lines.length) { done(); return; }
+      lines.forEach(function (l) { l.classList.add("is-pending"); });
+      var i = 0;
+      (function next() {
+        if (i >= lines.length) { done(); return; }
+        lines[i++].classList.remove("is-pending");
+        screen.scrollTop = screen.scrollHeight;
+        setTimeout(next, 70);
+      })();
+    }
     function play(cmds) {
       if (!cmds.length || !autoplaying) return;
       typeInto(cmds[0], function () {
         if (!autoplaying) return;
-        Promise.resolve(exec(cmds[0])).then(function () { setTimeout(function () { play(cmds.slice(1)); }, 500); });
+        var start = screen.children.length;
+        Promise.resolve(exec(cmds[0])).then(function () {
+          // 명령 줄(start)은 바로 보이고, 그 아래 출력만 차례로
+          revealFrom(start + 1, function () { setTimeout(function () { play(cmds.slice(1)); }, 500); });
+        });
       });
     }
-    line('<span class="m">Last login: ' + esc(CFG.buildTime) + " on ttys001</span>");
-    var startPlay = function () { setTimeout(function () { play(["whoami", "ls posts --recent"]); }, 500); };
+    // 처음 열릴 때: 접속하는 느낌을 잠깐 준 뒤 시작합니다.
+    function connect(done) {
+      if (reduceMotion) { done(); return; }
+      var l = line('<span class="m">' + tr("jayden@blog 에 연결하는 중", "Connecting to jayden@blog") + '<span class="term__dots-anim"></span></span>');
+      var dots = $(".term__dots-anim", l), n = 0;
+      var timer = setInterval(function () { dots.textContent = ".".repeat(++n % 4); }, 220);
+      setTimeout(function () { clearInterval(timer); l.remove(); done(); }, 1100);
+    }
+    var started = false;
+    var startPlay = function () {
+      if (started) return; started = true;
+      connect(function () {
+        line('<span class="m">Last login: ' + esc(CFG.buildTime) + " on ttys001</span>");
+        setTimeout(function () { play(["whoami", "ls posts --recent"]); }, 400);
+      });
+    };
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { io.disconnect(); startPlay(); }
