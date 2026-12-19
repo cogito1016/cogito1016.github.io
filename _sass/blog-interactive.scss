@@ -732,6 +732,7 @@ div.highlighter-rouge[data-lang] {
 
   &__count {
     margin-inline-start: 0.5em;
+    white-space: nowrap;
     color: $muted-text-color;
     font-family: $monospace;
     font-size: 0.6875rem;
@@ -772,16 +773,45 @@ div.highlighter-rouge[data-lang] {
   @include breakpoint(max-width $medium) { grid-template-columns: 1fr; }
 
   .topic {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: start;
     border-top: 0;
 
     @include breakpoint(max-width $medium) { border-top: 1px solid $border-color; &:first-child { border-top: 0; } }
   }
 
-  .topic__head { min-height: 4.4rem; @include breakpoint(max-width $medium) { min-height: 0; } }
   .post-row { margin-bottom: 0.15rem; }
   .post-row a { padding: 0.6rem 1.6rem 0.6rem 1rem; }
   .post-row__title { margin: 0 0 0.2em; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; }
   .post-row__meta { margin: 0; font-size: 0.75rem; }
   .post-row__arrow { top: 0.6rem; right: 0.6rem; }
-  .topic__more { margin-top: 0.6rem; }
+  .topic__more { align-self: start; justify-self: start; margin-top: 0.6rem; }
 }
+
+/* 홈 아래 여백 줄이기 */
+.home { padding-bottom: 0; }
+.home .home-hint { margin-top: 1.75rem; }
+.layout--home .page__footer { margin-top: 2.5rem; }
+.topics .topic { padding-bottom: 0.25rem; }
+
+/* 주제 머리글: 글 제목과 헷갈리지 않게 번호 + 초록색 작은 라벨로 */
+.topics {
+  counter-reset: topic;
+  border-top: 0;
+
+  .topic { padding-top: 1.1rem; border-top: 2px solid $text-color; counter-increment: topic; }
+  .topic__head { margin-bottom: 0.2rem; }
+  .topic__title {
+    color: $primary-color;
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    &::before { content: "0" counter(topic); margin-inline-end: 0.6em; color: $muted-text-color; font-family: $monospace; font-size: 0.75rem; font-weight: 400; }
+  }
+  .topic__desc { margin-bottom: 0.4rem; }
+  .topic__count { font-size: 0.6875rem; }
+}
+
+@include breakpoint(max-width $medium) { .topics .topic { padding-bottom: 1.25rem; } }
