@@ -1,0 +1,128 @@
+# 주간 브리핑의 "GitHub 스타" 장. 글에서는 {% include weekly-stars.html week="YYYY-MM-DD" %} 한 줄로 부릅니다.
+# 순서 = 스타 순위. 앞의 3개는 자세히(detail·figure·note), 나머지는 짧게(line·example) 나옵니다.
+#   line    핵심 한 줄. 가장 크게 보이므로 이것만 읽어도 무슨 도구인지 알 수 있게 씁니다. (필수)
+#   example 실제 사용 예시 한 문장 (필수)
+#   flow    순서 그림: title, steps(2~4개, 짧게), result
+#   bars    비교 그림: title, rows(name, value, n), caption. 첫 줄이 이 도구입니다.
+ko:
+  - repo: Ray-lea/Argus
+    stars: 11333
+    line: "기록이 남는 Windows 작업 관리자"
+    detail: "자원 사용 기록을 30일 보관해서, 예전 어느 시각에 어떤 프로세스가 바빴는지 되짚어 볼 수 있습니다."
+    bars:
+      title: "처음 켜는 데 걸리는 시간"
+      rows:
+        - {name: "Argus", value: "739ms", n: 739}
+        - {name: "기본 작업 관리자", value: "2,970ms", n: 2970}
+      caption: "짧을수록 빠릅니다. 프로젝트가 직접 밝힌 값입니다."
+    example: "곡선의 한 지점을 누르면 그때 가장 바빴던 프로세스가 나오고, 파일을 창에 끌어다 놓으면 그 파일을 잡고 있는 프로세스를 보여 줍니다."
+    note: "Windows에서만 쓸 수 있습니다."
+  - repo: Leonxlnx/cinetic
+    stars: 8807
+    line: "코딩 에이전트가 모션 그래픽 영상을 만들게 하는 스킬"
+    detail: "완성된 영상과 함께, 나중에 고칠 수 있는 코드를 남깁니다."
+    flow:
+      title: "요청 한 줄이 영상이 되기까지"
+      steps: ["대본 쓰기", "애니메이션 만들기", "음악에 맞춰 편집", "결과 점검"]
+      result: "영상 + 코드"
+    example: "“번역기 기능을 소개하는 20초 영상을 만들어 줘”처럼 요청합니다."
+    note: "Claude Code에서는 플러그인으로 설치합니다. 로컬에서 영상을 뽑으려면 Python과 FFmpeg가 필요합니다."
+  - repo: google/GNM
+    stars: 7764
+    line: "사진 속 얼굴을 3D로 바꾸는 Google의 모델과 도구"
+    detail: "사람의 머리와 몸을 숫자 몇 개로 조절하는 3D 모델도 함께 들어 있습니다."
+    flow:
+      title: "사진에서 3D 얼굴까지"
+      steps: ["사진이나 영상 넣기", "3D 얼굴 찾아내기"]
+      result: "표정이 살아 있는 3D 머리"
+    example: "평범한 사진이나 카메라 한 대로 찍은 영상을 넣어 3D 머리 메시로 바꿉니다."
+    note: "NumPy, JAX, PyTorch, TensorFlow에서 쓸 수 있고 라이선스는 Apache 2.0입니다."
+  - repo: kalil0321/reverse-api-engineer
+    stars: 6164
+    line: "공식 API가 없는 웹사이트의 API 클라이언트를 만들어 주는 도구"
+    example: "README는 Steam 차트 페이지를 API 클라이언트로 바꾸는 과정을 보여 줍니다. 사이트 약관을 먼저 확인하고, 로그인 정보가 AI 제공사로 전송될 수 있다는 점을 알아 둡니다."
+  - repo: fastrepl/anarlog
+    stars: 3827
+    line: "녹음 봇 없이 내 컴퓨터에서 만드는 회의록"
+    example: "Ollama나 LM Studio를 연결하면 요약까지 내 컴퓨터에서 처리합니다. 녹음은 참석자 동의가 먼저입니다."
+  - repo: openhackai/OpenHack
+    stars: 3738
+    line: "찾은 문제를 스스로 반박해 걸러 내는 AI 보안 점검"
+    example: "고객사 간 데이터가 섞이지 않는지처럼, 중점으로 볼 것을 말로 알려 줄 수 있습니다. 코드 일부가 AI 제공사로 전송됩니다."
+  - repo: HKUDS/Vibe-Trading
+    stars: 3586
+    line: "말로 시키면 투자 전략을 과거 데이터로 시험해 주는 에이전트"
+    example: "이동평균 교차 전략을 시험하고, 그냥 들고 있었을 때와 비교해 달라고 요청합니다. 프로젝트는 투자 조언이 아니라고 밝힙니다."
+  - repo: sickn33/agentic-awesome-skills
+    stars: 3392
+    line: "코딩 에이전트에 설치하는 작업 지침 3,978개 이상"
+    example: "PR 리뷰나 DB 마이그레이션 계획을 정해진 절차로 하게 합니다. 외부 스킬은 설치 전에 내용을 읽어 봐야 합니다."
+  - repo: NVIDIA/garak
+    stars: 2811
+    line: "LLM 서비스를 일부러 공격해 약한 곳을 찾는 점검 도구"
+    example: "인코딩으로 숨긴 명령에 모델이 속는지 확인합니다. 공격 방법은 190개가 넘습니다."
+  - repo: hacksider/Deep-Live-Cam
+    stars: 2782
+    line: "사진 한 장으로 영상 속 얼굴을 실시간으로 바꾸는 도구"
+    example: "얼굴 사진과 카메라를 고르고 Live를 누르면 됩니다. 실제 사람의 얼굴에는 동의가 필요하고, 얼굴 모델은 비상업 연구용입니다."
+en:
+  - repo: Ray-lea/Argus
+    stars: 11333
+    line: "A Windows task manager that keeps history"
+    detail: "It keeps 30 days of resource history, so you can look back at which process was busy at a given moment."
+    bars:
+      title: "Time to open"
+      rows:
+        - {name: "Argus", value: "739 ms", n: 739}
+        - {name: "Built-in", value: "2,970 ms", n: 2970}
+      caption: "Shorter is faster. The project's own figures."
+    example: "Click a point on the graph to see the busiest process at that time, or drag a file onto the window to see which process holds it."
+    note: "Windows only."
+  - repo: Leonxlnx/cinetic
+    stars: 8807
+    line: "A skill that lets coding agents make motion graphics"
+    detail: "Alongside the finished video, it leaves code you can edit later."
+    flow:
+      title: "From one request to a video"
+      steps: ["Write the script", "Animate", "Edit to music", "Review"]
+      result: "Video + code"
+    example: "Ask something like “Make a 20-second video introducing the translator feature.”"
+    note: "In Claude Code it installs as a plugin. Rendering locally needs Python and FFmpeg."
+  - repo: google/GNM
+    stars: 7764
+    line: "Google's models and tools for turning a photographed face into 3D"
+    detail: "It also includes a 3D model of human heads and bodies controlled by a few numbers."
+    flow:
+      title: "From photo to 3D face"
+      steps: ["Add a photo or video", "Find the 3D face"]
+      result: "Expressive 3D head"
+    example: "Turn an ordinary photo or single-camera video into a 3D head mesh."
+    note: "Works with NumPy, JAX, PyTorch and TensorFlow, under the Apache 2.0 license."
+  - repo: kalil0321/reverse-api-engineer
+    stars: 6164
+    line: "Builds an API client for websites with no official API"
+    example: "The README shows a Steam charts page turned into an API client. Check the site's terms first, and note that login details may be sent to the AI provider."
+  - repo: fastrepl/anarlog
+    stars: 3827
+    line: "Meeting notes made on your own computer, with no recording bot"
+    example: "Connect Ollama or LM Studio and even the summaries run on your machine. Get participants' consent before recording."
+  - repo: openhackai/OpenHack
+    stars: 3738
+    line: "AI security review that argues against its own findings"
+    example: "Tell it what to focus on, such as whether one customer's data can leak into another's. Parts of your code are sent to the AI provider."
+  - repo: HKUDS/Vibe-Trading
+    stars: 3586
+    line: "An agent that backtests trading strategies from plain requests"
+    example: "Ask it to test a moving average crossover and compare it with simply holding. The project says it is not investment advice."
+  - repo: sickn33/agentic-awesome-skills
+    stars: 3392
+    line: "More than 3,978 task instructions to install into coding agents"
+    example: "It makes agents follow set procedures for PR reviews or database migration planning. Read any outside skill before installing it."
+  - repo: NVIDIA/garak
+    stars: 2811
+    line: "Attacks LLM services on purpose to find weak spots"
+    example: "It checks whether a model falls for instructions hidden in encodings. There are more than 190 attack methods."
+  - repo: hacksider/Deep-Live-Cam
+    stars: 2782
+    line: "Swaps faces in live video from a single photo"
+    example: "Pick a face photo, pick a camera, press Live. Real people's faces require consent, and the face model is limited to non-commercial research."

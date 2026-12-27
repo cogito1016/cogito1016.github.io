@@ -1085,3 +1085,63 @@ figure.highlight {
     &:hover { border-color: $primary-color; color: $primary-color !important; }
   }
 }
+
+/* 주간 브리핑: GitHub 스타 순위 (_includes/weekly-stars.html)
+   ========================================================================== */
+
+.page__content .stars {
+  margin: 1.8em 0 1.4em;
+  border-bottom: 1px solid $border-color;
+
+  p { margin: 0; }
+
+  .stars__item { padding: 1.15em 0 1.3em; border-top: 1px solid $border-color; }
+  .stars__item--top { padding: 1.5em 0 1.8em; border-top-color: $text-color; }
+
+  .stars__head { display: flex; align-items: baseline; gap: 0.6em; font-size: 0.9375rem; line-height: 1.5; }
+  .stars__rank { flex: none; min-width: 1.2em; color: $primary-color; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stars__name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .stars__count { flex: none; margin-inline-start: auto; color: $muted-text-color; font-variant-numeric: tabular-nums; }
+
+  .stars__bar { display: block; height: 3px; margin: 0.45em 0 0.85em; }
+  .stars__bar i { display: block; height: 100%; background: $primary-color; opacity: 0.55; }
+
+  /* 핵심 한 줄: 이 장에서 가장 먼저 읽혀야 하는 글 */
+  .stars__line { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.015em; }
+  .stars__item--top .stars__line { font-size: 1.375rem; line-height: 1.4; letter-spacing: -0.025em; }
+
+  .stars__detail { margin-top: 0.5em; line-height: 1.7; }
+  .stars__ex { margin-top: 0.4em; color: $muted-text-color; font-size: 0.9375rem; line-height: 1.65; }
+  .stars__ex b { margin-inline-end: 0.35em; color: $text-color; font-weight: 600; }
+
+  .stars__fig { display: block; margin: 1.2em 0 1.1em; padding: 1em 0 1.1em; border-top: 1px solid $border-color; border-bottom: 1px solid $border-color; }
+  .stars__fig figcaption { margin: 0 0 0.8em; color: $text-color; font-family: $sans-serif; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; }
+  .stars__caption { margin-top: 0.7em; color: $muted-text-color; font-size: 0.8125rem; line-height: 1.6; }
+
+  .stars__cmp { margin: 0; }
+  .stars__cmp div { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); align-items: center; padding: 0.2em 0; }
+  .stars__cmp dt, .stars__cmp dd { margin: 0; font-size: 0.9375rem; font-weight: 400; line-height: 1.5; }
+  .stars__cmp dd { display: flex; align-items: center; gap: 0.6em; padding-inline-end: 5.4em; }
+  .stars__cmp dd i { flex: none; height: 14px; background: $muted-text-color; opacity: 0.4; }
+  .stars__cmp dd span { flex: none; margin-inline-end: -5.4em; font-variant-numeric: tabular-nums; }
+  .stars__cmp div:first-child { dt, dd span { font-weight: 700; } dd i { background: $primary-color; opacity: 1; } }
+
+  .stars__flow { display: flex; margin: 0; padding: 0; list-style: none; }
+  .stars__flow li { position: relative; flex: 1; margin: 0; padding: 1.4em 0.8em 0 0; font-size: 0.9375rem; line-height: 1.5; }
+  .stars__flow li::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 11px; height: 11px; box-sizing: border-box; border: 2px solid $primary-color; border-radius: 50%; background: $background-color; }
+  .stars__flow li::after { content: ""; position: absolute; top: 5px; left: 11px; right: 0; height: 1px; background: $muted-text-color; opacity: 0.6; }
+  .stars__flow li:last-child::after { display: none; }
+  .stars__flow .is-result { font-weight: 700; }
+  .stars__flow .is-result::before { background: $primary-color; }
+
+  @include breakpoint(max-width $small) {
+    .stars__item--top .stars__line { font-size: 1.25rem; }
+    .stars__flow { flex-direction: column; }
+    .stars__flow li { padding: 0 0 0.7em 1.6em; }
+    .stars__flow li:last-child { padding-bottom: 0; }
+    .stars__flow li::before { top: 0.4em; }
+    .stars__flow li::after { top: calc(0.4em + 11px); bottom: -0.4em; left: 5px; right: auto; width: 1px; height: auto; }
+  }
+}
+
+.page__content .stars-source { color: $muted-text-color; font-size: 0.875rem; line-height: 1.7; }

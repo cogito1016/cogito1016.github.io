@@ -1,5 +1,7 @@
 # 화면 문구 (한국어 / 영어). 페이지의 lang 값(기본 ko)으로 고릅니다.
 ko:
+  example: "예시"
+  good_to_know: "알아둘 점"
   site_title: "제이든의 개발 블로그"
   home: "/"
   about: "/about/"
@@ -52,6 +54,8 @@ ko:
   term_noscript: "자바스크립트를 켜면 터미널을 써 볼 수 있어요."
   author_label: "글쓴이"
 en:
+  example: "Example"
+  good_to_know: "Good to know"
   site_title: "Jayden's Dev Blog"
   home: "/en/"
   about: "/en/about/"
