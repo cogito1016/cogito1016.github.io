@@ -513,7 +513,8 @@
       ls: function (args) {
         return loadPosts().then(function (posts) {
           var cat = (args[0] || "").replace(/^~?\/?posts\/?/, "").replace(/^--\w+/, "");
-          var list = cat ? posts.filter(function (p) { return (p.category || "").toLowerCase() === cat.toLowerCase(); }) : posts.slice(0, 5);
+          var list = cat ? posts.filter(function (p) { return (p.category || "").toLowerCase() === cat.toLowerCase(); })
+            : posts.filter(function (p) { return p.category !== "weekly"; }).slice(0, 5); // 최근 글에는 주간 브리핑 빼기 (ls weekly 로는 볼 수 있음)
           if (!list.length) {
             var cats = {};
             posts.forEach(function (p) { if (p.category) cats[p.category] = (cats[p.category] || 0) + 1; });
