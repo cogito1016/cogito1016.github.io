@@ -815,3 +815,65 @@ div.highlighter-rouge[data-lang] {
 }
 
 @include breakpoint(max-width $medium) { .topics .topic { padding-bottom: 1.25rem; } }
+
+/* 홈: 주간 브리핑 한 줄 (잔디와 세 칸 사이) */
+.weekly {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 2rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+
+  &__label {
+    flex: none;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: rgba($primary-color, 0.1);
+    color: $primary-color;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  &__latest {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-width: 0;
+    color: $text-color;
+    text-decoration: none;
+
+    &:hover .weekly__title { color: $primary-color; }
+  }
+
+  &__title {
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__date { flex: none; color: $muted-text-color; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+
+  &__all {
+    flex: none;
+    color: $muted-text-color;
+    font-size: 0.8125rem;
+    text-decoration: none;
+
+    &:hover { color: $primary-color; }
+  }
+
+  @include breakpoint(max-width $small) {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+
+    .weekly__latest { flex-basis: 100%; order: 3; flex-direction: column; gap: 0.2rem; }
+    .weekly__title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .weekly__all { margin-inline-start: auto; }
+  }
+}
+.activity + .weekly { margin: 0 0 2rem; }

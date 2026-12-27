@@ -30,8 +30,10 @@ layout: default
       {% include terminal.html %}
     </section>
 
-    {% include activity.html posts=home_posts %}
+    {%- assign written_posts = home_posts | where_exp: "p", "p.categories[0] != 'weekly'" -%}
+    {% include activity.html posts=written_posts %}
 
+    {% include home-weekly.html posts=home_posts %}
     {%- assign shown = 5 -%}
     <div class="topics" data-keyboard-list>
     {%- for s in H.sections -%}

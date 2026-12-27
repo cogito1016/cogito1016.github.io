@@ -1,0 +1,15 @@
+{%- comment -%} 홈: 주간 브리핑 자리. 최신 1편 + 지난 브리핑 링크. {%- endcomment -%}
+{%- assign wk = include.posts | where_exp: "p", "p.categories contains 'weekly'" -%}
+{%- if wk.size > 0 -%}
+{%- assign latest = wk | first -%}
+<section class="weekly" aria-label="{{ T.weekly_label }}">
+  <span class="weekly__label">{{ T.weekly_label }}</span>
+  <a class="weekly__latest" href="{{ latest.url | relative_url }}" data-post-link>
+    <span class="weekly__title">{{ latest.home_title | default: latest.title }}</span>
+    <time class="weekly__date" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%Y.%m.%d" }}</time>
+  </a>
+  {%- if wk.size > 1 -%}
+  <a class="weekly__all" href="{{ T.weekly_all_url | relative_url }}">{{ T.weekly_all | replace: "N", wk.size }} →</a>
+  {%- endif -%}
+</section>
+{%- endif -%}
