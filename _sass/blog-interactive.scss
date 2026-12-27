@@ -55,6 +55,15 @@ kbd {
   @include breakpoint(max-width $medium) { margin-inline-end: 4rem; }
 }
 
+/* 휴대폰: 버튼들이 화면보다 넓어져 ☰ 가 잘리고 페이지가 좌우로 밀리지 않게 합니다.
+   제목 여백을 크게 잡아 메뉴 접기(greedy-nav)가 링크를 모두 ☰ 안에 넣게 하고,
+   그만큼을 음수 여백으로 되돌려 실제로는 자리를 차지하지 않게 합니다. */
+@media (max-width: 480px) {
+  .greedy-nav .site-title { margin-inline-end: 14rem; }
+  .greedy-nav .visible-links { margin-inline-start: -13.8rem; }
+  .greedy-nav .lang__toggle { margin-inline: 0.1rem; }
+}
+
 /* 언어 전환 (KO / EN) */
 .lang__toggle {
   display: inline-flex;
